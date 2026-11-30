@@ -1,0 +1,14 @@
+{
+  "name": "dreamhaven-website",
+  "private": true,
+  "description": "Dream Haven Construction website. Netlify runs `npm run build` on every publish.",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "sharp": "0.33.5"
+  }
+}

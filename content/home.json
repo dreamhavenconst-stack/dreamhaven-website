@@ -8,9 +8,8 @@
     "headline": "Los Angeles kitchens, baths and ADUs, <em>planned like an architect</em> would plan them.",
     "lede": "Dream Haven Construction designs and builds remodels across Los Angeles. Every project starts with a real feasibility review, coordinated engineering and permits done properly, and the person who estimates your job is the one who runs it.",
     "image": "/images/kitchen-navy-4.jpg",
-    "imageAlt": "Completed kitchen remodel with navy island and marble countertops",
-    "caption": "Navy kitchen · completed project",
-    "visualization": false
+    "imageAlt": "Kitchen remodel with navy island and marble countertops",
+    "caption": "Navy kitchen with marble island"
   },
   "services": {
     "title": "What we <em>build</em>",
@@ -21,10 +20,9 @@
         "code": "01 · ADU",
         "title": "Garage-to-ADU conversions",
         "text": "Turn an unused garage into a legal, permitted studio or one-bedroom unit for rental income or family.",
-        "linkText": "ADU sizes & price ranges",
+        "linkText": "ADU sizes & what's included",
         "image": "/images/proj-adu-02.jpg",
-        "imageAlt": "Rendering of a converted garage ADU with stucco walls and black windows",
-        "visualization": true
+        "imageAlt": "Converted garage ADU with stucco walls and black windows"
       },
       {
         "page": "kitchens",
@@ -33,8 +31,7 @@
         "text": "Layouts that work for how you cook, with cabinetry, finishes and lighting planned together before work starts.",
         "linkText": "Kitchen remodeling",
         "image": "/images/kitchen-navy-1.jpg",
-        "imageAlt": "Completed navy kitchen with brass hardware",
-        "visualization": false
+        "imageAlt": "Navy kitchen with brass hardware"
       },
       {
         "page": "bathrooms",
@@ -42,9 +39,8 @@
         "title": "Bathroom remodels",
         "text": "Primary suites and hall baths built with proper waterproofing, ventilation and tile detailing.",
         "linkText": "Bathroom remodeling",
-        "image": "/images/bathroom-vanity.jpg",
-        "imageAlt": "Completed bathroom with black vanity and brass fixtures",
-        "visualization": false
+        "image": "/images/bath-plaster-arch.jpg",
+        "imageAlt": "Plaster bathroom with arched shower wall, stone vessel sink and brass fixtures"
       }
     ],
     "structuralTitle": "Structural & whole-home work.",
@@ -84,8 +80,8 @@
     ]
   },
   "projects": {
-    "title": "Recent <em>projects</em>",
-    "lede": "Photos from Dream Haven jobs. Drag across the first photo to see the kitchen at framing stage.",
+    "title": "Our <em>work</em>",
+    "lede": "Kitchens and bathrooms across Los Angeles. Drag across the first photo to see the navy kitchen before and after.",
     "comparisons": [
       {
         "before": "/images/kitchen-before-2.jpg",
@@ -95,38 +91,51 @@
         "beforeLabel": "Before",
         "afterLabel": "After",
         "caption": "Navy kitchen, framing to finish",
-        "kind": "Kitchen",
-        "visualization": false
+        "kind": "Kitchen"
       }
     ],
     "gallery": [
       {
+        "image": "/images/kitchen-oak-marble.jpg",
+        "alt": "Oak kitchen with marble island, waterfall hood and woven pendants",
+        "caption": "Oak & marble kitchen",
+        "kind": "Kitchen"
+      },
+      {
+        "image": "/images/bath-green-marble.jpg",
+        "alt": "Green marble powder room with backlit mirror and brass faucet",
+        "caption": "Green marble powder room",
+        "kind": "Bath"
+      },
+      {
+        "image": "/images/kitchen-plaster.jpg",
+        "alt": "Plaster kitchen with sculpted lit backsplash and oak cabinets",
+        "caption": "Sculpted plaster kitchen",
+        "kind": "Kitchen"
+      },
+      {
+        "image": "/images/bath-plaster-arch.jpg",
+        "alt": "Plaster bathroom with arched shower wall and stone vessel sink",
+        "caption": "Plaster bath with arch",
+        "kind": "Bath"
+      },
+      {
         "image": "/images/kitchen-navy-2.jpg",
         "alt": "Navy kitchen with farmhouse sink and brass faucet",
-        "caption": "Farmhouse sink & brass fixtures",
-        "kind": "Kitchen",
-        "visualization": false
+        "caption": "Farmhouse sink & brass",
+        "kind": "Kitchen"
       },
       {
         "image": "/images/kitchen-navy-3.jpg",
         "alt": "Navy kitchen range wall with stainless hood",
-        "caption": "Range wall",
-        "kind": "Kitchen",
-        "visualization": false
-      },
-      {
-        "image": "/images/kitchen-navy-4.jpg",
-        "alt": "Navy island with marble countertop",
-        "caption": "Navy island",
-        "kind": "Kitchen",
-        "visualization": false
+        "caption": "Navy range wall",
+        "kind": "Kitchen"
       },
       {
         "image": "/images/bathroom-vanity.jpg",
         "alt": "Bathroom with black vanity and lit mirror",
         "caption": "Black vanity bath",
-        "kind": "Bath",
-        "visualization": false
+        "kind": "Bath"
       }
     ]
   },

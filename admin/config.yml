@@ -197,10 +197,6 @@ collections:
       - label: Caption under photo
         name: caption
         widget: string
-      - label: This image is a rendering (shows a Design visualization tag)
-        name: visualization
-        widget: boolean
-        default: false
     - label: Services
       name: services
       widget: object
@@ -244,10 +240,6 @@ collections:
         - label: Photo description
           name: imageAlt
           widget: string
-        - label: Photo is a rendering
-          name: visualization
-          widget: boolean
-          default: false
       - label: 'Structural note: title'
         name: structuralTitle
         widget: string
@@ -301,7 +293,7 @@ collections:
         - label: Text
           name: text
           widget: text
-    - label: Recent projects
+    - label: Our work (photos)
       name: projects
       widget: object
       fields:
@@ -343,10 +335,6 @@ collections:
         - label: Type label
           name: kind
           widget: string
-        - label: After image is a rendering
-          name: visualization
-          widget: boolean
-          default: false
       - label: Gallery
         name: gallery
         widget: list
@@ -364,10 +352,6 @@ collections:
         - label: Type label (e.g. Kitchen, Bath, Exterior)
           name: kind
           widget: string
-        - label: This image is a rendering, not a finished job
-          name: visualization
-          widget: boolean
-          default: false
     - label: Reviews section
       name: reviews
       widget: object
@@ -412,10 +396,6 @@ collections:
       - label: Caption under photo
         name: caption
         widget: string
-      - label: This image is a rendering (shows a Design visualization tag)
-        name: visualization
-        widget: boolean
-        default: false
     - label: What's included
       name: included
       widget: object
@@ -437,7 +417,7 @@ collections:
         - label: Text
           name: text
           widget: text
-    - label: Sizes & price ranges
+    - label: Sizes
       name: sizes
       widget: object
       fields:
@@ -450,7 +430,7 @@ collections:
       - label: Sizes
         name: tiers
         widget: list
-        summary: '{{fields.name}}: {{fields.low}}–{{fields.high}}'
+        summary: '{{fields.name}}'
         fields:
         - label: Name
           name: name
@@ -458,12 +438,14 @@ collections:
         - label: Size
           name: size
           widget: string
-        - label: Range low (e.g. $120K)
+        - label: Price from (optional, leave blank to hide prices)
           name: low
           widget: string
-        - label: Range high (e.g. $150K)
+          required: false
+        - label: Price to (optional, leave blank to hide prices)
           name: high
           widget: string
+          required: false
         - label: Mark as Most requested
           name: featured
           widget: boolean
@@ -496,7 +478,7 @@ collections:
         - label: Text
           name: text
           widget: text
-    - label: Design studies
+    - label: ADU styles
       name: studies
       widget: object
       fields:
@@ -538,10 +520,6 @@ collections:
         - label: Type label
           name: kind
           widget: string
-        - label: After image is a rendering
-          name: visualization
-          widget: boolean
-          default: false
       - label: Gallery
         name: gallery
         widget: list
@@ -559,10 +537,6 @@ collections:
         - label: Type label (e.g. Kitchen, Bath, Exterior)
           name: kind
           widget: string
-        - label: This image is a rendering, not a finished job
-          name: visualization
-          widget: boolean
-          default: false
       - label: Note under gallery
         name: note
         widget: text
@@ -625,10 +599,6 @@ collections:
       - label: Caption under photo
         name: caption
         widget: string
-      - label: This image is a rendering (shows a Design visualization tag)
-        name: visualization
-        widget: boolean
-        default: false
     - label: What we do
       name: services
       widget: object
@@ -647,7 +617,7 @@ collections:
         - label: Text
           name: text
           widget: text
-    - label: Completed kitchens
+    - label: Our kitchens
       name: work
       widget: object
       fields:
@@ -689,10 +659,6 @@ collections:
         - label: Type label
           name: kind
           widget: string
-        - label: After image is a rendering
-          name: visualization
-          widget: boolean
-          default: false
       - label: Gallery
         name: gallery
         widget: list
@@ -710,10 +676,6 @@ collections:
         - label: Type label (e.g. Kitchen, Bath, Exterior)
           name: kind
           widget: string
-        - label: This image is a rendering, not a finished job
-          name: visualization
-          widget: boolean
-          default: false
     - label: Design approach
       name: design
       widget: object
@@ -740,11 +702,7 @@ collections:
       - label: Caption
         name: caption
         widget: string
-      - label: Image is a rendering
-        name: visualization
-        widget: boolean
-        default: false
-    - label: Design studies
+    - label: More kitchen styles
       name: studies
       widget: object
       fields:
@@ -786,10 +744,6 @@ collections:
         - label: Type label
           name: kind
           widget: string
-        - label: After image is a rendering
-          name: visualization
-          widget: boolean
-          default: false
       - label: Gallery
         name: gallery
         widget: list
@@ -807,10 +761,6 @@ collections:
         - label: Type label (e.g. Kitchen, Bath, Exterior)
           name: kind
           widget: string
-        - label: This image is a rendering, not a finished job
-          name: visualization
-          widget: boolean
-          default: false
     - label: Process section title
       name: processTitle
       widget: string
@@ -869,10 +819,6 @@ collections:
       - label: Caption under photo
         name: caption
         widget: string
-      - label: This image is a rendering (shows a Design visualization tag)
-        name: visualization
-        widget: boolean
-        default: false
     - label: What we do
       name: services
       widget: object
@@ -917,11 +863,7 @@ collections:
       - label: Caption
         name: caption
         widget: string
-      - label: Image is a rendering
-        name: visualization
-        widget: boolean
-        default: false
-    - label: Bathroom photos & design studies
+    - label: Our bathrooms
       name: studies
       widget: object
       fields:
@@ -963,10 +905,6 @@ collections:
         - label: Type label
           name: kind
           widget: string
-        - label: After image is a rendering
-          name: visualization
-          widget: boolean
-          default: false
       - label: Gallery
         name: gallery
         widget: list
@@ -984,10 +922,6 @@ collections:
         - label: Type label (e.g. Kitchen, Bath, Exterior)
           name: kind
           widget: string
-        - label: This image is a rendering, not a finished job
-          name: visualization
-          widget: boolean
-          default: false
     - label: Process section title
       name: processTitle
       widget: string

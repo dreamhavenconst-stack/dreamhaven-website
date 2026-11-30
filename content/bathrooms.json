@@ -7,10 +7,9 @@
     "eyebrow": "Bathroom remodeling in Los Angeles",
     "headline": "Los Angeles bathroom remodels, built <em>watertight</em> first.",
     "lede": "Primary suites and hall baths with layouts that work, waterproofing done to spec, and tile set with care. The parts you can't see are the parts we take most seriously.",
-    "image": "/images/bathroom-vanity.jpg",
-    "imageAlt": "Completed bathroom with black vanity, lit mirror and brass fixtures",
-    "caption": "Black vanity bath · completed project",
-    "visualization": false
+    "image": "/images/bath-green-marble.jpg",
+    "imageAlt": "Green marble powder room with backlit mirror, floating marble sink and brass faucet",
+    "caption": "Green marble powder room"
   },
   "services": {
     "title": "Full bathroom <em>remodels</em>",
@@ -51,49 +50,61 @@
       "Exhaust fan ducted to the exterior"
     ],
     "image": "/images/proj-bath-03.jpg",
-    "imageAlt": "Visualization of a walk-in shower with glass enclosure and niche",
-    "caption": "Walk-in shower concept",
-    "visualization": true
+    "imageAlt": "A walk-in shower with glass enclosure and niche",
+    "caption": "Walk-in shower with niche"
   },
   "studies": {
-    "title": "Bathroom <em>directions</em>",
-    "lede": "Visualizations of finish directions we develop with clients. More completed bathroom photos are added as current jobs wrap up.",
+    "title": "Our <em>bathrooms</em>",
+    "lede": "From green marble to warm plaster, each bathroom is designed around the room, the light and how you use it.",
     "comparisons": [],
     "gallery": [
       {
-        "image": "/images/proj-bath-04.jpg",
-        "alt": "Visualization of a bathroom with floating oak vanity and walk-in shower",
-        "caption": "Floating oak vanity",
-        "kind": "Visualization",
-        "visualization": true
+        "image": "/images/bath-plaster-arch.jpg",
+        "alt": "Plaster bathroom with arched shower wall, pebble floor and stone vessel sink",
+        "caption": "Plaster bath with arch",
+        "kind": "Bath"
       },
       {
-        "image": "/images/proj-bath-02.jpg",
-        "alt": "Visualization of a dark bathroom with black vanity",
-        "caption": "Dark & moody",
-        "kind": "Visualization",
-        "visualization": true
+        "image": "/images/bath-green-round-mirror.jpg",
+        "alt": "Green bathroom with marble vanity, round brass mirror and marble sconces",
+        "caption": "Green marble vanity",
+        "kind": "Bath"
       },
       {
-        "image": "/images/proj-bath-01.jpg",
-        "alt": "Visualization of a bathroom with green vanity",
-        "caption": "Green vanity & tub",
-        "kind": "Visualization",
-        "visualization": true
-      },
-      {
-        "image": "/images/proj-bath-05.jpg",
-        "alt": "Visualization of a cream tile bathroom with brass fixtures",
-        "caption": "Cream tile & brass",
-        "kind": "Visualization",
-        "visualization": true
+        "image": "/images/bath-green-sink.jpg",
+        "alt": "Green marble trough sink with brass faucet and towel bar",
+        "caption": "Marble trough sink",
+        "kind": "Bath"
       },
       {
         "image": "/images/bathroom-vanity.jpg",
-        "alt": "Completed bathroom with black vanity",
-        "caption": "Completed: black vanity bath",
-        "kind": "Bath",
-        "visualization": false
+        "alt": "Bathroom with black vanity, lit mirror and brass fixtures",
+        "caption": "Black vanity bath",
+        "kind": "Bath"
+      },
+      {
+        "image": "/images/proj-bath-04.jpg",
+        "alt": "A bathroom with floating oak vanity and walk-in shower",
+        "caption": "Floating oak vanity",
+        "kind": "Bath"
+      },
+      {
+        "image": "/images/proj-bath-02.jpg",
+        "alt": "A dark bathroom with black vanity",
+        "caption": "Dark & moody",
+        "kind": "Bath"
+      },
+      {
+        "image": "/images/proj-bath-01.jpg",
+        "alt": "A bathroom with green vanity",
+        "caption": "Green vanity & tub",
+        "kind": "Bath"
+      },
+      {
+        "image": "/images/proj-bath-05.jpg",
+        "alt": "A cream tile bathroom with brass fixtures",
+        "caption": "Cream tile & brass",
+        "kind": "Bath"
       }
     ]
   },

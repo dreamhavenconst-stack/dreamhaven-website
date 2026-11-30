@@ -317,3 +317,8 @@ footer h4{margin:0 0 .8rem;font-family:var(--f-mono);font-weight:500;font-size:.
 .ty .wrap{display:grid;gap:1.4rem;justify-items:center;text-align:center;max-width:760px}
 .ty .next{text-align:left;max-width:520px}
 .ty .foot-logo{margin:0 auto}
+
+/* gallery rows: three-up, with two-up rows so no photo sits alone */
+.gallery{display:grid;gap:clamp(16px,2.5vw,28px)}
+.gallery > .gal-grid,.gallery > .ba-grid{margin:0}
+.ba-grid.row2 .gal .ph{aspect-ratio:4/3}

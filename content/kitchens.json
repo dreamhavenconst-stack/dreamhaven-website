@@ -9,8 +9,7 @@
     "lede": "Layout, cabinetry, lighting and finishes planned together, with 3D renderings before anything is ordered. When the right kitchen means moving a wall, we bring in the engineer and build it properly.",
     "image": "/images/kitchen-navy-1.jpg",
     "imageAlt": "Finished navy kitchen with brass hardware",
-    "caption": "Navy kitchen · completed project",
-    "visualization": false
+    "caption": "Navy kitchen with brass hardware"
   },
   "services": {
     "title": "Full kitchen <em>remodels</em>",
@@ -42,8 +41,8 @@
     ]
   },
   "work": {
-    "title": "Recent <em>kitchens</em>",
-    "lede": "Photos from a Dream Haven kitchen. Drag across the first photo to see it at framing stage.",
+    "title": "Our <em>kitchens</em>",
+    "lede": "Drag across the first photo to see the navy kitchen before and after.",
     "comparisons": [
       {
         "before": "/images/kitchen-before-2.jpg",
@@ -53,44 +52,45 @@
         "beforeLabel": "Before",
         "afterLabel": "After",
         "caption": "Navy kitchen, framing to finish",
-        "kind": "Kitchen",
-        "visualization": false
+        "kind": "Kitchen"
       }
     ],
     "gallery": [
       {
+        "image": "/images/kitchen-oak-marble.jpg",
+        "alt": "Oak kitchen with marble island, waterfall hood and woven pendants",
+        "caption": "Oak & marble",
+        "kind": "Kitchen"
+      },
+      {
+        "image": "/images/kitchen-plaster.jpg",
+        "alt": "Plaster kitchen with sculpted lit backsplash and oak cabinets",
+        "caption": "Sculpted plaster",
+        "kind": "Kitchen"
+      },
+      {
         "image": "/images/kitchen-navy-4.jpg",
         "alt": "Navy island with marble countertop",
         "caption": "Navy island & marble",
-        "kind": "Kitchen",
-        "visualization": false
+        "kind": "Kitchen"
       },
       {
         "image": "/images/kitchen-navy-2.jpg",
         "alt": "Farmhouse sink with brass faucet",
         "caption": "Farmhouse sink",
-        "kind": "Kitchen",
-        "visualization": false
+        "kind": "Kitchen"
       },
       {
         "image": "/images/kitchen-navy-3.jpg",
         "alt": "Range wall with stainless hood",
         "caption": "Range wall",
-        "kind": "Kitchen",
-        "visualization": false
-      },
-      {
-        "image": "/images/kitchen-before.jpg",
-        "alt": "Kitchen during demolition",
-        "caption": "Demolition stage",
-        "kind": "In progress",
-        "visualization": false
+        "kind": "Kitchen"
       }
     ]
   },
   "design": {
     "title": "See it <em>before</em> it's built",
-    "text": "With an architecture and interior design background, we design the kitchen with you rather than building from a sketch. You see the layout, cabinet elevations and finishes as visualizations before you sign off.",
+    "text": "With an architecture and interior design background, we design the kitchen with you rather than building from a sketch. You see the layout, cabinet elevations and finishes in 3D before you sign off.",
     "checks": [
       "Measured existing-conditions plan",
       "Layout options sketched at the first meeting",
@@ -98,35 +98,49 @@
       "Finish and fixture schedule tied to your allowances"
     ],
     "image": "/images/proj-kit-07.jpg",
-    "imageAlt": "Visualization of a kitchen with sage cabinets and wood floors",
-    "caption": "Design visualization",
-    "visualization": true
+    "imageAlt": "A kitchen with sage cabinets and wood floors",
+    "caption": "Sage green kitchen"
   },
   "studies": {
-    "title": "Kitchen <em>directions</em>",
-    "lede": "Visualizations of finish directions we develop with clients. Each one starts from your measured room.",
+    "title": "More kitchen <em>styles</em>",
+    "lede": "Finish directions we develop with clients, each one starting from a measured plan of your room.",
     "comparisons": [],
     "gallery": [
       {
         "image": "/images/proj-kit-02.jpg",
-        "alt": "Visualization of a sage green kitchen",
+        "alt": "A sage green kitchen",
         "caption": "Sage & brass",
-        "kind": "Visualization",
-        "visualization": true
+        "kind": "Kitchen"
       },
       {
         "image": "/images/proj-kit-03.jpg",
-        "alt": "Visualization of a black kitchen with bar seating",
+        "alt": "A black kitchen with bar seating",
         "caption": "Black & bar seating",
-        "kind": "Visualization",
-        "visualization": true
+        "kind": "Kitchen"
       },
       {
         "image": "/images/proj-kit-05.jpg",
-        "alt": "Visualization of a light wood kitchen with dining nook",
+        "alt": "A light wood kitchen with dining nook",
         "caption": "Light oak & dining nook",
-        "kind": "Visualization",
-        "visualization": true
+        "kind": "Kitchen"
+      },
+      {
+        "image": "/images/proj-kit-01.jpg",
+        "alt": "Kitchen with sage green lower cabinets and white uppers",
+        "caption": "Sage & white",
+        "kind": "Kitchen"
+      },
+      {
+        "image": "/images/proj-kit-04.jpg",
+        "alt": "White kitchen with brass faucet and stainless range hood",
+        "caption": "Bright white & brass",
+        "kind": "Kitchen"
+      },
+      {
+        "image": "/images/proj-kit-06.jpg",
+        "alt": "Light oak kitchen with stone backsplash",
+        "caption": "Light oak & stone",
+        "kind": "Kitchen"
       }
     ]
   },

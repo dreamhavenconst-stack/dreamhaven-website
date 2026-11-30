@@ -74,9 +74,8 @@ function img(image, alt, { eager = false, cls = '' } = {}) {
   return `<img src="${esc(asset(image))}" alt="${esc(alt)}"${wh}${pri}${cls ? ` class="${cls}"` : ''}>`;
 }
 
-function ph(image, alt, { viz = false, eager = false, label = 'Photo' } = {}) {
-  const badge = viz ? '<span class="viz">Design visualization</span>' : '';
-  return `<div class="ph" data-label="${esc(label)} · ${esc(src(image))}">${img(image, alt, { eager })}${badge}</div>`;
+function ph(image, alt, { eager = false, label = 'Photo' } = {}) {
+  return `<div class="ph" data-label="${esc(label)} · ${esc(src(image))}">${img(image, alt, { eager })}</div>`;
 }
 
 function sheet(code, label) { return `<div class="sheet"><b>${esc(code)}</b> ${esc(label)}</div>`; }
@@ -142,7 +141,7 @@ function hero(h, crumbKey, secondary) {
       <div class="ctas"><a class="btn btn-solid" href="#contact">${esc(CTA)}</a>${secondary}</div>
       ${trust()}
     </div>
-    <figure class="dim">${ph(h.image, h.imageAlt, { viz: h.visualization, eager: true, label: 'Hero photo' })}<figcaption>${esc(h.caption)}</figcaption></figure>
+    <figure class="dim">${ph(h.image, h.imageAlt, { eager: true, label: 'Hero photo' })}<figcaption>${esc(h.caption)}</figcaption></figure>
   </div>
 </div>`;
 }
@@ -159,28 +158,37 @@ let baCount = 0;
 function ba(c) {
   baCount++;
   const tb = c.beforeLabel || 'Before', ta = c.afterLabel || 'After';
-  const badge = c.visualization ? '<span class="viz viz-ba">Design visualization</span>' : '';
   return `<figure class="ba"><div class="ba-frame">
   <div class="ph" data-label="${esc(tb)} · ${esc(src(c.before))}">${img(c.before, c.beforeAlt)}</div>
   <div class="ph after" data-label="${esc(ta)} · ${esc(src(c.after))}">${img(c.after, c.afterAlt)}</div>
-  <span class="handle"></span><span class="tag b">${esc(tb)}</span><span class="tag a">${esc(ta)}</span>${badge}
+  <span class="handle"></span><span class="tag b">${esc(tb)}</span><span class="tag a">${esc(ta)}</span>
   <input type="range" id="ba-${baCount}" min="0" max="100" value="50" aria-label="Compare ${esc(tb.toLowerCase())} and ${esc(ta.toLowerCase())}: ${esc(c.caption)}">
 </div><figcaption><span>${esc(c.caption)}</span><span>${esc(c.kind)}</span></figcaption></figure>`;
 }
 
 function gal(g) {
-  return `<figure class="gal" data-hide-if-missing>${ph(g.image, g.alt, { viz: g.visualization })}<figcaption><span>${esc(g.caption)}</span><span>${esc(g.kind)}</span></figcaption></figure>`;
+  return `<figure class="gal" data-hide-if-missing>${ph(g.image, g.alt)}<figcaption><span>${esc(g.caption)}</span><span>${esc(g.kind)}</span></figcaption></figure>`;
 }
 
-// Comparisons sit two-up; a gallery photo fills an odd slot; the rest run three-up.
+// Comparisons sit two-up (an odd one is paired with a photo); the other photos run in rows
+// of three, ending with rows of two so a photo never sits alone in a row.
 function gallery(comparisons, items) {
   const comps = list(comparisons), gl = list(items).slice();
-  let top = comps.length % 2 === 1 ? 1 : (comps.length === 0 && gl.length % 3 === 2 ? 2 : 0);
-  top = Math.min(top, gl.length);
-  const topItems = gl.splice(0, top);
-  const first = comps.length + topItems.length ? `<div class="ba-grid">${comps.map(ba).join('')}${topItems.map(gal).join('')}</div>` : '';
-  const rest = gl.length ? `<div class="gal-grid"${first ? '' : ' style="margin-top:0"'}>${gl.map(gal).join('')}</div>` : '';
-  return first + rest;
+  const out = [];
+  if (comps.length) out.push(`<div class="ba-grid">${comps.map(ba).join('')}${comps.length % 2 && gl.length ? gal(gl.shift()) : ''}</div>`);
+  const n = gl.length, rows = [];
+  if (n === 1 || n === 2) rows.push(n);
+  else if (n > 2) {
+    let threes = Math.floor(n / 3), r = n % 3;
+    if (r === 1) { threes -= 1; r = 4; }
+    for (let i = 0; i < threes; i++) rows.push(3);
+    if (r === 4) rows.push(2, 2); else if (r === 2) rows.push(2);
+  }
+  for (const size of rows) {
+    const chunk = gl.splice(0, size).map(gal).join('');
+    out.push(size === 3 ? `<div class="gal-grid">${chunk}</div>` : `<div class="ba-grid row2">${chunk}</div>`);
+  }
+  return `<div class="gallery">${out.join('')}</div>`;
 }
 
 function faq(items) {
@@ -197,7 +205,7 @@ function split(code, label, d, bg, id) {
     <ul class="checks">${list(d.checks).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
     <p><a class="btn btn-line" href="#contact">${esc(CTA)}</a></p>
   </div>
-  <figure class="dim">${ph(d.image, d.imageAlt, { viz: d.visualization })}<figcaption>${esc(d.caption)}</figcaption></figure>
+  <figure class="dim">${ph(d.image, d.imageAlt)}<figcaption>${esc(d.caption)}</figcaption></figure>
 </div>
 </section>`;
 }
@@ -219,7 +227,7 @@ ${reviewCards(n)}
 // Service pages link to each other: helps visitors planning more than one project, and helps Google.
 function crossLinks(cur) {
   const blurbs = {
-    adu: ['Garage-to-ADU conversions', 'Studio and one-bedroom units, with sizes and price ranges.'],
+    adu: ['Garage-to-ADU conversions', "Studio and one-bedroom units, and what's included."],
     kitchens: ['Kitchen remodels', 'Layouts, cabinetry and wall removals, designed before we build.'],
     bathrooms: ['Bathroom remodels', 'Walk-in showers, layout changes and waterproofing done to spec.'],
   };
@@ -301,7 +309,7 @@ function homePage() {
   const h = C.home, s = h.services, a = h.about, pr = h.projects;
   let out = hero(h.hero, null, '<a class="btn btn-line" href="#services">Explore services</a>');
   out += band('tint', secHead('Sheet A-100', 'Scope of work', s.title, s.lede) + `
-<div class="cards">${list(s.cards).map(c => `<a class="card" href="${link(c.page)}">${ph(c.image, c.imageAlt, { viz: c.visualization })}<div class="card-body"><span class="code">${esc(c.code)}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="go">${esc(c.linkText)}</span></div></a>`).join('')}</div>
+<div class="cards">${list(s.cards).map(c => `<a class="card" href="${link(c.page)}">${ph(c.image, c.imageAlt)}<div class="card-body"><span class="code">${esc(c.code)}</span><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="go">${esc(c.linkText)}</span></div></a>`).join('')}</div>
 <div class="also"><p><strong>${esc(s.structuralTitle)}</strong> ${esc(s.structuralText)}</p><a class="text-link" href="#contact">Ask about structural work</a></div>`, 'services');
   out += reviewsBand('Sheet A-200', 'white', h.reviews.title, 3, 'reviews');
   out += `<section class="band tint" id="about">
@@ -316,7 +324,7 @@ function homePage() {
   </div>
 </div>
 </section>`;
-  out += band('white', secHead('Sheet A-400', 'Completed work', pr.title, pr.lede) + gallery(pr.comparisons, pr.gallery), 'projects');
+  out += band('white', secHead('Sheet A-400', 'Portfolio', pr.title, pr.lede) + gallery(pr.comparisons, pr.gallery), 'projects');
   out += band('tint', secHead('Sheet A-500', 'Sequence', h.process.title, h.process.lede) + steps(), 'process');
   out += areasBand('Sheet A-600', 'white');
   out += contact('Sheet A-700', 'ADU / Garage conversion', 'home');
@@ -325,17 +333,17 @@ function homePage() {
 
 function aduPage() {
   const d = C.adu;
-  let out = hero(d.hero, 'adu', '<a class="btn btn-line" href="#sizes">See sizes &amp; ranges</a>');
+  let out = hero(d.hero, 'adu', '<a class="btn btn-line" href="#sizes">See ADU sizes</a>');
   out += band('tint', secHead('Sheet ADU-100', "What's included", d.included.title, d.included.lede) + feats(d.included.items), 'included');
   const tiers = `<div class="tiers">${list(d.sizes.tiers).map(t => `<article class="tier${t.featured ? ' feat-tier' : ''}">${t.featured ? '<span class="flag">Most requested</span>' : ''}
   <h3>${esc(t.name)}</h3><span class="size">${esc(String(t.size).toUpperCase())}</span>
-  <div><div class="label">Typical project range</div><div class="range">${esc(t.low)}<span>–</span>${esc(t.high)}</div></div>
+  ${t.low && t.high ? `<div><div class="label">Typical project range</div><div class="range">${esc(t.low)}<span>–</span>${esc(t.high)}</div></div>` : ''}
   <ul>${list(t.items).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
   <a class="btn btn-line tier-cta" href="#contact">Check my garage</a></article>`).join('')}</div>`;
-  out += band('white', secHead('Sheet ADU-200', 'Sizes & price ranges', d.sizes.title, d.sizes.lede) + tiers + `<p class="fine">${esc(d.sizes.note)}</p>`, 'sizes');
-  out += band('tint', secHead('Sheet ADU-300', 'What moves the price', d.factors.title) + `<div class="factors">${list(d.factors.items).map(f => `<div class="factor"><strong>${esc(f.title)}</strong><span>${esc(f.text)}</span></div>`).join('')}</div>`);
+  out += band('white', secHead('Sheet ADU-200', 'Sizes', d.sizes.title, d.sizes.lede) + tiers + `<p class="fine">${esc(d.sizes.note)}</p>`, 'sizes');
+  out += band('tint', secHead('Sheet ADU-300', 'Pricing', d.factors.title) + `<div class="factors">${list(d.factors.items).map(f => `<div class="factor"><strong>${esc(f.title)}</strong><span>${esc(f.text)}</span></div>`).join('')}</div>`);
   out += reviewsBand('Sheet ADU-400', 'white', 'What clients say about <em>working with us</em>', 3);
-  out += band('tint', secHead('Sheet ADU-500', 'Design studies', d.studies.title, d.studies.lede) + gallery(d.studies.comparisons, d.studies.gallery) + (d.studies.note ? `<p class="fine">${esc(d.studies.note)}</p>` : ''));
+  out += band('tint', secHead('Sheet ADU-500', 'Styles', d.studies.title, d.studies.lede) + gallery(d.studies.comparisons, d.studies.gallery) + (d.studies.note ? `<p class="fine">${esc(d.studies.note)}</p>` : ''));
   out += band('white', secHead('Sheet ADU-600', 'Sequence', d.processTitle) + steps());
   out += band('tint', secHead('Sheet ADU-700', 'General notes', d.faq.title) + faq(d.faq.items));
   out += crossLinks('adu');
@@ -347,10 +355,10 @@ function kitchensPage() {
   const d = C.kitchens;
   let out = hero(d.hero, 'kitchens', '<a class="btn btn-line" href="#kitchen-work">See our kitchens</a>');
   out += band('tint', secHead('Sheet K-100', 'What we do', d.services.title) + feats(d.services.items));
-  out += band('white', secHead('Sheet K-200', 'Completed work', d.work.title, d.work.lede) + gallery(d.work.comparisons, d.work.gallery), 'kitchen-work');
+  out += band('white', secHead('Sheet K-200', 'Portfolio', d.work.title, d.work.lede) + gallery(d.work.comparisons, d.work.gallery), 'kitchen-work');
   out += reviewsBand('Sheet K-300', 'tint', 'What kitchen clients <em>say</em>', 3);
   out += split('Sheet K-400', 'Design approach', d.design, 'white');
-  out += band('tint', secHead('Sheet K-500', 'Design studies', d.studies.title, d.studies.lede) + gallery(d.studies.comparisons, d.studies.gallery));
+  out += band('tint', secHead('Sheet K-500', 'Styles', d.studies.title, d.studies.lede) + gallery(d.studies.comparisons, d.studies.gallery));
   out += band('white', secHead('Sheet K-600', 'Sequence', d.processTitle) + steps());
   out += band('tint', secHead('Sheet K-700', 'General notes', d.faq.title) + faq(d.faq.items));
   out += crossLinks('kitchens');
@@ -364,7 +372,7 @@ function bathroomsPage() {
   out += band('tint', secHead('Sheet B-100', 'What we do', d.services.title) + feats(d.services.items));
   out += split('Sheet B-200', 'Wet-area detail', d.detail, 'white', 'bath-detail');
   out += reviewsBand('Sheet B-300', 'tint', 'What clients say about <em>working with us</em>', 3);
-  out += band('white', secHead('Sheet B-400', 'Design studies', d.studies.title, d.studies.lede) + gallery(d.studies.comparisons, d.studies.gallery));
+  out += band('white', secHead('Sheet B-400', 'Portfolio', d.studies.title, d.studies.lede) + gallery(d.studies.comparisons, d.studies.gallery));
   out += band('tint', secHead('Sheet B-500', 'Sequence', d.processTitle) + steps());
   out += band('white', secHead('Sheet B-600', 'General notes', d.faq.title) + faq(d.faq.items));
   out += crossLinks('bathrooms');
@@ -442,10 +450,6 @@ ${analyticsTag()}</head>`;
 function doc(p, body) {
   const d = C[p.key];
   const tail = `${mobileBar()}\n<script src="${asset('site.js')}" defer></script>`;
-  if (PREVIEW && p.key === 'home') {
-    // Claude preview wraps its main page itself, so it gets content only.
-    return `<title>${BIZ}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${FONTS}\n${body}\n${tail}\n`;
-  }
   const heroImg = src(d.hero.image);
   const extra = `<link rel="preload" as="image" href="${esc(asset(heroImg))}" fetchpriority="high">\n${PREVIEW ? '' : schema(p) + '\n'}${!PREVIEW && p.key === 'home' ? IDENTITY : ''}`;
   return `${head(p, { title: d.seo.title, description: d.seo.description, canonical: absUrl(p.key), image: SITE_URL + '/' + heroImg, extra })}
@@ -516,24 +520,54 @@ function write(rel, html) {
 
 const ROBOTS = `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
 
-fs.rmSync(OUT, { recursive: true, force: true });
-fs.mkdirSync(OUT, { recursive: true });
-for (const p of PAGES) {
-  baCount = 0;
-  const body = `${header(p.key)}\n<main id="main">\n${RENDER[p.key]()}\n</main>\n${footer()}`;
-  write(PREVIEW ? p.file : (p.slug ? `${p.slug}/index.html` : 'index.html'), doc(p, body));
+// Photos: an upload straight from a phone can be 5 MB or more. When the image tool is installed
+// (Netlify installs it from package.json), each large photo is resized to at most 2000 px and
+// compressed for the web. If the tool is missing, photos are copied unchanged.
+async function publishImages(from, to) {
+  let sharp = null;
+  try { sharp = require('sharp'); } catch { sharp = null; }
+  fs.mkdirSync(to, { recursive: true });
+  let shrunk = 0;
+  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    if (e.name === '.DS_Store') continue;
+    const a = path.join(from, e.name), b = path.join(to, e.name);
+    if (e.isDirectory()) { copyDir(a, b); continue; }
+    const ext = path.extname(e.name).toLowerCase();
+    if (sharp && ['.jpg', '.jpeg', '.png', '.webp'].includes(ext) && fs.statSync(a).size > 400 * 1024) {
+      try {
+        let img = sharp(a, { failOn: 'none' }).rotate().resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true });
+        img = ext === '.png' ? img.png({ compressionLevel: 9 })
+          : ext === '.webp' ? img.webp({ quality: 82 })
+          : img.jpeg({ quality: 82, progressive: true, mozjpeg: true });
+        await img.toFile(b);
+        if (fs.statSync(b).size < fs.statSync(a).size) { shrunk++; continue; }
+      } catch (err) { console.warn(`Could not compress ${e.name}: ${err.message}`); }
+    }
+    fs.copyFileSync(a, b);
+  }
+  console.log(sharp ? `Photos: ${shrunk} large photo(s) compressed for the web.` : 'Photos: copied as is (image tool not installed).');
 }
-fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(OUT, 'site.css'));
-fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(OUT, 'site.js'));
-copyDir(path.join(ROOT, 'images'), path.join(OUT, 'images'));
-if (!PREVIEW) {
-  write('thank-you/index.html', thankYou());
-  write('404.html', notFound());
-  write('sitemap.xml', sitemap());
-  write('robots.txt', ROBOTS);
-  copyDir(path.join(ROOT, 'admin'), path.join(OUT, 'admin'));
-  // Your web tools (Scope Builder, ADU Selections, ...) stay at /tools/<name>/.
-  // The two admin-config helper files in tools/ are not published.
-  copyDir(path.join(ROOT, 'tools'), path.join(OUT, 'tools'), ['config.src.yml', 'make_config.py']);
-}
-console.log(`Built ${PAGES.length} pages to ${path.relative(ROOT, OUT)}/`);
+
+(async () => {
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.mkdirSync(OUT, { recursive: true });
+  for (const p of PAGES) {
+    baCount = 0;
+    const body = `${header(p.key)}\n<main id="main">\n${RENDER[p.key]()}\n</main>\n${footer()}`;
+    write(PREVIEW ? p.file : (p.slug ? `${p.slug}/index.html` : 'index.html'), doc(p, body));
+  }
+  fs.copyFileSync(path.join(ROOT, 'src', 'site.css'), path.join(OUT, 'site.css'));
+  fs.copyFileSync(path.join(ROOT, 'src', 'site.js'), path.join(OUT, 'site.js'));
+  await publishImages(path.join(ROOT, 'images'), path.join(OUT, 'images'));
+  if (!PREVIEW) {
+    write('thank-you/index.html', thankYou());
+    write('404.html', notFound());
+    write('sitemap.xml', sitemap());
+    write('robots.txt', ROBOTS);
+    copyDir(path.join(ROOT, 'admin'), path.join(OUT, 'admin'));
+    // Your web tools (Scope Builder, ADU Selections, ...) stay at /tools/<name>/.
+    // The two admin-config helper files in tools/ are not published.
+    copyDir(path.join(ROOT, 'tools'), path.join(OUT, 'tools'), ['config.src.yml', 'make_config.py']);
+  }
+  console.log(`Built ${PAGES.length} pages to ${path.relative(ROOT, OUT)}/`);
+})().catch(err => { console.error(err); process.exit(1); });

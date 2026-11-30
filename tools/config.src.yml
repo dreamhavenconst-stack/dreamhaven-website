@@ -19,14 +19,12 @@ x-hero: &hero
     - { label: "Photo", name: "image", widget: "image" }
     - { label: "Photo description (for Google and screen readers)", name: "imageAlt", widget: "string" }
     - { label: "Caption under photo", name: "caption", widget: "string" }
-    - { label: "This image is a rendering (shows a Design visualization tag)", name: "visualization", widget: "boolean", default: false }
 
 x-gallery-item: &galleryItem
   - { label: "Photo", name: "image", widget: "image" }
   - { label: "Photo description", name: "alt", widget: "string" }
   - { label: "Caption", name: "caption", widget: "string" }
   - { label: "Type label (e.g. Kitchen, Bath, Exterior)", name: "kind", widget: "string" }
-  - { label: "This image is a rendering, not a finished job", name: "visualization", widget: "boolean", default: false }
 
 x-comparison: &comparison
   - { label: "Before photo", name: "before", widget: "image" }
@@ -37,7 +35,6 @@ x-comparison: &comparison
   - { label: "After label", name: "afterLabel", widget: "string", default: "After" }
   - { label: "Caption", name: "caption", widget: "string" }
   - { label: "Type label", name: "kind", widget: "string" }
-  - { label: "After image is a rendering", name: "visualization", widget: "boolean", default: false }
 
 x-title-text: &titleText
   - { label: "Title", name: "title", widget: "string" }
@@ -70,7 +67,6 @@ x-split: &splitFields
   - { label: "Image", name: "image", widget: "image" }
   - { label: "Image description", name: "imageAlt", widget: "string" }
   - { label: "Caption", name: "caption", widget: "string" }
-  - { label: "Image is a rendering", name: "visualization", widget: "boolean", default: false }
 
 backend:
   name: git-gateway
@@ -174,7 +170,6 @@ collections:
                   - { label: "Link text", name: "linkText", widget: "string" }
                   - { label: "Photo", name: "image", widget: "image" }
                   - { label: "Photo description", name: "imageAlt", widget: "string" }
-                  - { label: "Photo is a rendering", name: "visualization", widget: "boolean", default: false }
               - { label: "Structural note: title", name: "structuralTitle", widget: "string" }
               - { label: "Structural note: text", name: "structuralText", widget: "text" }
           - label: "Process section"
@@ -194,7 +189,7 @@ collections:
               - { label: "Photo caption", name: "photoCaption", widget: "string" }
               - { label: "Paragraphs", name: "paragraphs", widget: "list", field: { label: "Paragraph", name: "paragraph", widget: "text" } }
               - { label: "Qualifications", name: "quals", widget: "list", summary: "{{fields.title}}", fields: *titleText }
-          - { label: "Recent projects", name: "projects", widget: "object", fields: *gallerySection }
+          - { label: "Our work (photos)", name: "projects", widget: "object", fields: *gallerySection }
           - label: "Reviews section"
             name: "reviews"
             widget: "object"
@@ -214,7 +209,7 @@ collections:
               - { label: "Section title", name: "title", widget: "string" }
               - { label: "Intro", name: "lede", widget: "text" }
               - { label: "Items", name: "items", widget: "list", summary: "{{fields.title}}", fields: *titleText }
-          - label: "Sizes & price ranges"
+          - label: "Sizes"
             name: "sizes"
             widget: "object"
             fields:
@@ -223,12 +218,12 @@ collections:
               - label: "Sizes"
                 name: "tiers"
                 widget: "list"
-                summary: "{{fields.name}}: {{fields.low}}–{{fields.high}}"
+                summary: "{{fields.name}}"
                 fields:
                   - { label: "Name", name: "name", widget: "string" }
                   - { label: "Size", name: "size", widget: "string" }
-                  - { label: "Range low (e.g. $120K)", name: "low", widget: "string" }
-                  - { label: "Range high (e.g. $150K)", name: "high", widget: "string" }
+                  - { label: "Price from (optional, leave blank to hide prices)", name: "low", widget: "string", required: false }
+                  - { label: "Price to (optional, leave blank to hide prices)", name: "high", widget: "string", required: false }
                   - { label: "Mark as Most requested", name: "featured", widget: "boolean", default: false }
                   - { label: "What's included", name: "items", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
               - { label: "Note under the sizes", name: "note", widget: "text" }
@@ -238,7 +233,7 @@ collections:
             fields:
               - { label: "Section title", name: "title", widget: "string" }
               - { label: "Factors", name: "items", widget: "list", summary: "{{fields.title}}", fields: *titleText }
-          - label: "Design studies"
+          - label: "ADU styles"
             name: "studies"
             widget: "object"
             fields:
@@ -262,9 +257,9 @@ collections:
             fields:
               - { label: "Section title", name: "title", widget: "string" }
               - { label: "Items", name: "items", widget: "list", summary: "{{fields.title}}", fields: *titleText }
-          - { label: "Completed kitchens", name: "work", widget: "object", fields: *gallerySection }
+          - { label: "Our kitchens", name: "work", widget: "object", fields: *gallerySection }
           - { label: "Design approach", name: "design", widget: "object", fields: *splitFields }
-          - { label: "Design studies", name: "studies", widget: "object", fields: *gallerySection }
+          - { label: "More kitchen styles", name: "studies", widget: "object", fields: *gallerySection }
           - { label: "Process section title", name: "processTitle", widget: "string" }
           - *faq
 
@@ -281,6 +276,6 @@ collections:
               - { label: "Section title", name: "title", widget: "string" }
               - { label: "Items", name: "items", widget: "list", summary: "{{fields.title}}", fields: *titleText }
           - { label: "Wet-area detail", name: "detail", widget: "object", fields: *splitFields }
-          - { label: "Bathroom photos & design studies", name: "studies", widget: "object", fields: *gallerySection }
+          - { label: "Our bathrooms", name: "studies", widget: "object", fields: *gallerySection }
           - { label: "Process section title", name: "processTitle", widget: "string" }
           - *faq
