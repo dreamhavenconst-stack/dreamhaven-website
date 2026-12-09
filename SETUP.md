@@ -50,6 +50,30 @@ Wrap a word in `<em>` and `</em>`, e.g. `What we <em>build</em>`.
 
 ---
 
+## CRM: leads, follow-ups and jobs (dreamhavenconstruction.com/crm)
+
+Log in with the same account you use for /admin. Add it to your phone's home screen
+(Share → Add to Home Screen) so it opens like an app.
+
+- **Today:** overdue follow-ups, what's due today, the next 7 days, and open leads with
+  no follow-up set.
+- **Leads:** the pipeline (New → Contacted → Walkthrough → Proposal sent → Won / Lost),
+  search, and filters by stage and source.
+- **Jobs:** leads marked Won, grouped by job status, with contract value and dates.
+- **Sources:** leads, win rate and won value per source, website leads by page, and
+  reasons for lost leads.
+
+Every request sent through the website form shows up as a new lead automatically, with a
+"call back" reminder for that day. Leads from Thumbtack, Yelp, Google, referrals and Payless:
+tap **+** and enter them. Requests sent before the CRM went live stay in Netlify → Forms.
+
+Data is stored privately on Netlify (Blobs), not in GitHub. One-time safety check in
+Netlify: **Site configuration → Identity → Registration** should be **Invite only**.
+Optional: add an environment variable `CRM_ALLOWED_EMAILS` with your email so only you can
+open the CRM even if someone else is given an admin login.
+
+---
+
 ## Turn on lead tracking (once)
 
 In **Contact, reviews & shared info → Lead tracking**, paste:

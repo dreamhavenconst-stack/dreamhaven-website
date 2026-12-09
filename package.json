@@ -10,5 +10,8 @@
   },
   "optionalDependencies": {
     "sharp": "0.33.5"
+  },
+  "dependencies": {
+    "@netlify/blobs": "8.2.0"
   }
 }

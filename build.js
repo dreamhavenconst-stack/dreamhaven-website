@@ -518,7 +518,7 @@ function write(rel, html) {
   fs.writeFileSync(f, html);
 }
 
-const ROBOTS = `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+const ROBOTS = `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /crm/\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
 
 // Photos: an upload straight from a phone can be 5 MB or more. When the image tool is installed
 // (Netlify installs it from package.json), each large photo is resized to at most 2000 px and
@@ -565,6 +565,8 @@ async function publishImages(from, to) {
     write('sitemap.xml', sitemap());
     write('robots.txt', ROBOTS);
     copyDir(path.join(ROOT, 'admin'), path.join(OUT, 'admin'));
+    // Private CRM page (login required; data comes from netlify/functions/crm.mjs).
+    copyDir(path.join(ROOT, 'crm'), path.join(OUT, 'crm'));
     // Your web tools (Scope Builder, ADU Selections, ...) stay at /tools/<name>/.
     // The two admin-config helper files in tools/ are not published.
     copyDir(path.join(ROOT, 'tools'), path.join(OUT, 'tools'), ['config.src.yml', 'make_config.py']);

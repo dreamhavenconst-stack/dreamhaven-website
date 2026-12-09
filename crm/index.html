@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B0E33">
+<title>CRM · Dream Haven Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--white:#fff;--tint:#F3F5F9;--tint-2:#E8ECF4;--ink:#0B0E33;--ink-2:#3C4063;--ink-3:#6A6F92;--rule:#D8DCE8;--brass:#9C7434;--red:#A33A2F;--green:#2F6B4A;
+--f-display:"Cormorant Garamond",Garamond,serif;--f-body:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--tint);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.1;margin:0}
+h1 em,h2 em{font-style:italic;color:var(--brass)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+[hidden]{display:none!important}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--rule);padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+.top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none;margin-right:auto}
+.brand b{font-family:var(--f-display);font-size:1.35rem;font-weight:600;letter-spacing:.02em}
+.brand span{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.14em;color:var(--brass);text-transform:uppercase}
+.tabs{display:flex;gap:4px}
+.tab{border:0;background:none;padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer;color:var(--ink-2);font-size:.95rem}
+.tab[aria-current="true"]{color:var(--ink);border-bottom-color:var(--brass)}
+.tab .n{font-family:var(--f-mono);font-size:.7rem;background:var(--ink);color:#fff;border-radius:9px;padding:1px 6px;margin-left:4px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:9px 16px;cursor:pointer;font-weight:500;font-size:.93rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn.line{background:var(--white);color:var(--ink)}
+.btn.sm{padding:6px 11px;font-size:.85rem}
+.btn.danger{border-color:var(--red);color:var(--red);background:var(--white)}
+.icon-btn{border:1px solid var(--rule);background:var(--white);padding:7px 10px;cursor:pointer;font-size:.85rem}
+
+main{max-width:1180px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) 110px max(16px,env(safe-area-inset-left))}
+.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:6px 0 16px;flex-wrap:wrap}
+.head h1{font-size:clamp(1.9rem,5vw,2.6rem)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--white);border:1px solid var(--rule);padding:12px 14px;text-align:left;cursor:pointer}
+.stat b{display:block;font-family:var(--f-display);font-size:2rem;font-weight:600;line-height:1}
+.stat.alert b{color:var(--red)}
+@media (max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+
+/* lists */
+.group{margin:18px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.list{display:grid;gap:8px}
+.card{background:var(--white);border:1px solid var(--rule);padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;cursor:pointer;text-align:left;width:100%}
+.card:hover{border-color:var(--ink-3)}
+.card .nm{font-weight:600;font-size:1.02rem}
+.card .sub{color:var(--ink-2);font-size:.9rem;grid-column:1}
+.card .meta{grid-column:2;grid-row:1/3;text-align:right;display:grid;gap:4px;align-content:start;justify-items:end}
+.card .next{grid-column:1/-1;font-size:.88rem;color:var(--ink-2);border-top:1px dashed var(--rule);padding-top:6px;margin-top:4px}
+.card .next.overdue{color:var(--red)}
+.pill{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--rule);white-space:nowrap}
+.pill.s-new{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill.s-won{background:var(--green);color:#fff;border-color:var(--green)}
+.pill.s-lost{color:var(--ink-3)}
+.val{font-family:var(--f-mono);font-size:.8rem}
+.empty{background:var(--white);border:1px dashed var(--rule);padding:22px;text-align:center;color:var(--ink-3)}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.chip{border:1px solid var(--rule);background:var(--white);padding:6px 11px;cursor:pointer;white-space:nowrap;font-size:.88rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip small{font-family:var(--f-mono);margin-left:4px;opacity:.75}
+.search{flex:1;min-width:180px;border:1px solid var(--rule);background:var(--white);padding:8px 12px}
+select.f{border:1px solid var(--rule);background:var(--white);padding:7px 10px}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-bottom:14px}
+.pipe div{background:var(--white);padding:10px 12px}
+.pipe b{display:block;font-family:var(--f-display);font-size:1.4rem;font-weight:600}
+@media (max-width:700px){.pipe{grid-template-columns:1fr 1fr}}
+
+/* table */
+table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--rule);font-size:.93rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.tbl{overflow-x:auto}
+.bar{height:6px;background:var(--tint-2);margin-top:4px;min-width:60px}.bar i{display:block;height:100%;background:var(--brass)}
+
+/* detail sheet */
+.sheet-bg{position:fixed;inset:0;background:rgba(11,14,51,.35);z-index:40}
+.sheet{position:fixed;z-index:41;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--white);overflow-y:auto;box-shadow:-8px 0 30px rgba(11,14,51,.15);padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 30px)}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.sheet h2{font-size:1.9rem}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.quick a,.quick span{border:1px solid var(--rule);padding:9px 4px;text-align:center;text-decoration:none;font-size:.88rem}
+.quick span{color:var(--ink-3)}
+.sec{border-top:1px solid var(--ink);padding-top:12px;margin-top:18px}
+.sec > .mono{display:block;margin-bottom:8px}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.stages button{border:1px solid var(--rule);background:var(--white);padding:8px 4px;cursor:pointer;font-size:.85rem}
+.stages button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stages button.won[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+.fu{background:var(--tint);padding:12px;display:grid;gap:8px}
+.fu-row{display:flex;gap:6px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:460px){.grid2{grid-template-columns:1fr}}
+label.fld{display:grid;gap:3px;font-size:.78rem;color:var(--ink-3);font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+label.fld.full{grid-column:1/-1}
+.fld input,.fld select,.fld textarea{font-family:var(--f-body);font-size:.97rem;letter-spacing:0;text-transform:none;color:var(--ink);border:1px solid var(--rule);background:var(--white);padding:8px 10px;width:100%}
+.fld textarea{min-height:76px;resize:vertical}
+.notes{display:grid;gap:8px;margin-top:10px}
+.note{border-left:2px solid var(--brass);padding:2px 0 2px 10px;font-size:.93rem;white-space:pre-wrap}
+.note time{display:block;font-family:var(--f-mono);font-size:.68rem;color:var(--ink-3)}
+.saving{font-family:var(--f-mono);font-size:.7rem;color:var(--ink-3)}
+
+/* bottom nav on phones */
+.bnav{display:none}
+@media (max-width:760px){
+  .tabs{display:none}
+  .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--white);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .bnav button{border:0;background:none;padding:10px 2px 9px;font-size:.78rem;color:var(--ink-3);cursor:pointer;border-top:2px solid transparent}
+  .bnav button[aria-current="true"]{color:var(--ink);border-top-color:var(--brass)}
+  .bnav b{display:block;font-size:1.05rem;line-height:1.2;font-weight:500}
+  .top .add-top{display:none}
+  .fab{position:fixed;right:16px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:31;width:54px;height:54px;border-radius:50%;font-size:1.6rem;padding:0;box-shadow:0 6px 18px rgba(11,14,51,.3)}
+}
+@media (min-width:761px){.fab{display:none}}
+
+/* login */
+.login{max-width:420px;margin:12vh auto;background:var(--white);border:1px solid var(--rule);padding:28px;display:grid;gap:14px;text-align:center}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;z-index:60;font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/crm/"><b>Dream Haven</b><span>CRM · Leads &amp; Jobs</span></a>
+  <nav class="tabs" id="tabs" aria-label="CRM sections"></nav>
+  <button class="btn sm add-top" id="add-top" hidden>+ New lead</button>
+  <button class="icon-btn" id="logout" hidden>Log out</button>
+</div></header>
+
+<main id="app"><div class="login" id="loading"><p class="mono">Loading…</p></div></main>
+<button class="btn fab" id="fab" aria-label="New lead" hidden>+</button>
+<nav class="bnav" id="bnav" aria-label="CRM sections" hidden></nav>
+<div id="sheet-root"></div>
+
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+(function () {
+'use strict';
+// ---------- constants ----------
+const STAGES = [['new', 'New'], ['contacted', 'Contacted'], ['walkthrough', 'Walkthrough'], ['proposal', 'Proposal sent'], ['won', 'Won'], ['lost', 'Lost']];
+const OPEN = ['new', 'contacted', 'walkthrough', 'proposal'];
+const SOURCES = ['Website', 'Google Ads', 'Google LSA', 'Google Business Profile', 'Thumbtack', 'Yelp', 'Instagram', 'Referral', 'Payless Kitchens & Baths', 'Repeat client', 'Jobsite sign', 'Other'];
+const TYPES = ['ADU / Garage conversion', 'Kitchen remodel', 'Bathroom remodel', 'Whole-home renovation', 'Structural / Other'];
+const JOB = ['Pre-construction', 'Permitting', 'In progress', 'Punch list', 'Complete'];
+const VIEWS = [['today', 'Today', '◉'], ['leads', 'Leads', '☰'], ['jobs', 'Jobs', '⌂'], ['sources', 'Sources', '▤']];
+const DEMO = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const stageName = k => (STAGES.find(s => s[0] === k) || [k, k])[1];
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const fmtDate = iso => iso ? new Date(iso.length === 10 ? iso + 'T12:00:00' : iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+const fmtDateTime = iso => new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const money = n => n == null || n === '' ? '' : '$' + Number(n).toLocaleString('en-US');
+const digits = p => String(p || '').replace(/[^\d+]/g, '');
+const days = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+
+// ---------- state ----------
+let DEMO_DB = [];
+const S = { leads: [], view: 'today', stage: 'open', source: '', q: '', openId: null };
+try { S.view = sessionStorage.getItem('dh-crm-view') || 'today'; } catch (e) {}
+
+// ---------- API ----------
+async function token() { const u = window.netlifyIdentity && netlifyIdentity.currentUser(); return u ? u.jwt() : null; }
+async function api(method, body, id) {
+  if (DEMO) return demoApi(method, body, id);
+  const t = await token();
+  const r = await fetch('/api/crm' + (id ? '?id=' + encodeURIComponent(id) : ''), {
+    method, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t }, body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || 'Request failed (' + r.status + ')');
+  return data;
+}
+async function load() {
+  try { S.leads = (await api('GET')).leads || []; render(); }
+  catch (e) { $('#app').innerHTML = `<div class="login"><h2>Couldn't load the CRM</h2><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div>`; }
+}
+let saveTimer = null;
+async function save(id, patch, { quiet = false } = {}) {
+  const i = S.leads.findIndex(l => l.id === id);
+  const el = document.getElementById('saving'); if (el) el.textContent = 'Saving…';
+  try {
+    const { lead } = await api('PUT', patch, id);
+    if (i >= 0) S.leads[i] = lead;
+    if (el) el.textContent = 'Saved';
+    if (!quiet) { render(); renderSheet(); }
+    return lead;
+  } catch (e) { if (el) el.textContent = 'Not saved: ' + e.message; toast('Not saved: ' + e.message); }
+}
+
+// ---------- derived ----------
+const isOpen = l => OPEN.includes(l.stage);
+const overdue = l => isOpen(l) && l.nextDate && l.nextDate < today();
+const dueToday = l => isOpen(l) && l.nextDate === today();
+const noNext = l => isOpen(l) && !l.nextDate;
+const byNext = (a, b) => (a.nextDate || '9999').localeCompare(b.nextDate || '9999') || (b.created || '').localeCompare(a.created || '');
+const byNew = (a, b) => (b.created || '').localeCompare(a.created || '');
+
+// ---------- rendering ----------
+function nav() {
+  const counts = { today: S.leads.filter(l => overdue(l) || dueToday(l) || (l.stage === 'new' && noNext(l))).length };
+  const btn = (v, cls) => `<button class="${cls}" data-view="${v[0]}" aria-current="${S.view === v[0]}">${cls === 'tab' ? esc(v[1]) + (counts[v[0]] ? `<span class="n">${counts[v[0]]}</span>` : '') : `<b>${v[2]}</b>${esc(v[1])}${counts[v[0]] ? ` (${counts[v[0]]})` : ''}`}</button>`;
+  $('#tabs').innerHTML = VIEWS.map(v => btn(v, 'tab')).join('');
+  $('#bnav').innerHTML = VIEWS.map(v => btn(v, '')).join('');
+}
+
+function card(l) {
+  const od = overdue(l), nxt = l.nextAction || l.nextDate;
+  const sub = [l.projectType, l.city || l.address, l.source].filter(Boolean).join(' · ');
+  const value = l.stage === 'won' && l.job && l.job.contractValue != null ? l.job.contractValue : l.estValue;
+  return `<button class="card" data-open="${esc(l.id)}">
+    <span class="nm">${esc(l.name)}</span>
+    <span class="meta"><span class="pill s-${esc(l.stage)}">${esc(stageName(l.stage))}</span>${value != null ? `<span class="val">${money(value)}</span>` : ''}</span>
+    <span class="sub">${esc(sub) || '&nbsp;'}</span>
+    ${isOpen(l) ? `<span class="next${od ? ' overdue' : ''}">${nxt ? `${l.nextDate ? `<strong>${od ? 'Overdue · ' : ''}${esc(fmtDate(l.nextDate))}</strong> · ` : ''}${esc(l.nextAction || 'Follow up')}` : 'No follow-up set'}</span>` : ''}
+  </button>`;
+}
+const listOf = (arr, empty) => arr.length ? `<div class="list">${arr.map(card).join('')}</div>` : `<div class="empty">${empty}</div>`;
+
+function viewToday() {
+  const od = S.leads.filter(overdue).sort(byNext);
+  const td = S.leads.filter(dueToday).sort(byNew);
+  const fresh = S.leads.filter(l => l.stage === 'new' && noNext(l)).sort(byNew);
+  const soon = S.leads.filter(l => isOpen(l) && l.nextDate > today() && l.nextDate <= addDays(today(), 7)).sort(byNext);
+  const loose = S.leads.filter(l => noNext(l) && l.stage !== 'new').sort(byNew);
+  const openVal = S.leads.filter(isOpen).reduce((s, l) => s + (l.estValue || 0), 0);
+  const d = new Date();
+  return `<div class="head"><div><p class="mono">${esc(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}</p><h1>Today's <em>follow-ups</em></h1></div></div>
+  <div class="stats">
+    <button class="stat${od.length ? ' alert' : ''}" data-jump="overdue"><b>${od.length}</b><span class="mono">Overdue</span></button>
+    <button class="stat" data-jump="due"><b>${td.length + fresh.length}</b><span class="mono">Due today</span></button>
+    <button class="stat" data-goto="leads"><b>${S.leads.filter(isOpen).length}</b><span class="mono">Open leads</span></button>
+    <button class="stat" data-goto="leads"><b>${openVal ? money(Math.round(openVal / 1000)) + 'k' : '$0'}</b><span class="mono">Open pipeline</span></button>
+  </div>
+  ${od.length ? `<div class="group" id="overdue"><h2>Overdue</h2><span class="mono">${od.length}</span></div>${listOf(od)}` : ''}
+  <div class="group" id="due"><h2>Due today</h2><span class="mono">${td.length + fresh.length}</span></div>
+  ${listOf(fresh.concat(td), 'Nothing due today. Add a lead or check the pipeline.')}
+  <div class="group"><h2>Next 7 days</h2><span class="mono">${soon.length}</span></div>
+  ${listOf(soon, 'No follow-ups scheduled this week.')}
+  ${loose.length ? `<div class="group"><h2>Open leads with <em>no follow-up</em></h2><span class="mono">${loose.length}</span></div>${listOf(loose)}` : ''}`;
+}
+
+function viewLeads() {
+  const q = S.q.trim().toLowerCase();
+  const match = l => (!S.source || l.source === S.source) && (!q || [l.name, l.phone, l.email, l.address, l.city, l.details, l.projectType, l.referredBy].join(' ').toLowerCase().includes(q));
+  const pool = S.leads.filter(match);
+  const inStage = l => S.stage === 'all' ? true : S.stage === 'open' ? isOpen(l) : l.stage === S.stage;
+  const shown = pool.filter(inStage).sort(S.stage === 'open' ? byNext : byNew);
+  const cnt = k => pool.filter(l => k === 'all' ? true : k === 'open' ? isOpen(l) : l.stage === k).length;
+  const chips = [['open', 'Open'], ...STAGES, ['all', 'All']].map(s => `<button class="chip" data-stage="${s[0]}" aria-pressed="${S.stage === s[0]}">${esc(s[1])}<small>${cnt(s[0])}</small></button>`).join('');
+  const pipe = OPEN.map(k => { const ls = pool.filter(l => l.stage === k); return `<div><span class="mono">${esc(stageName(k))}</span><b>${ls.length}</b><span class="val">${money(ls.reduce((s, l) => s + (l.estValue || 0), 0)) || '—'}</span></div>`; }).join('');
+  const srcs = [...new Set(SOURCES.concat(S.leads.map(l => l.source).filter(Boolean)))];
+  return `<div class="head"><h1>Leads <em>pipeline</em></h1><button class="btn sm" data-new>+ New lead</button></div>
+  <div class="pipe">${pipe}</div>
+  <div class="filters"><input class="search" id="q" type="search" placeholder="Search name, phone, address, notes" value="${esc(S.q)}">
+  <select class="f" id="src"><option value="">All sources</option>${srcs.map(s => `<option${s === S.source ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
+  <div class="chips" role="group" aria-label="Stage">${chips}</div>
+  <div style="height:12px"></div>
+  ${listOf(shown, S.leads.length ? 'No leads match.' : 'No leads yet. Website form requests appear here automatically, or add one with + New lead.')}`;
+}
+
+function viewJobs() {
+  const jobs = S.leads.filter(l => l.stage === 'won');
+  const active = jobs.filter(l => (l.job && l.job.status) !== 'Complete');
+  const total = active.reduce((s, l) => s + ((l.job && l.job.contractValue) || 0), 0);
+  const groups = JOB.map(st => { const g = jobs.filter(l => ((l.job && l.job.status) || JOB[0]) === st).sort((a, b) => ((a.job && a.job.startDate) || '9').localeCompare((b.job && b.job.startDate) || '9'));
+    return g.length ? `<div class="group"><h2>${esc(st)}</h2><span class="mono">${g.length}</span></div><div class="list">${g.map(l => `<button class="card" data-open="${esc(l.id)}"><span class="nm">${esc(l.name)}</span><span class="meta"><span class="val">${money(l.job && l.job.contractValue)}</span></span><span class="sub">${esc([l.projectType, l.address || l.city].filter(Boolean).join(' · '))}${l.job && l.job.startDate ? ` · Start ${esc(fmtDate(l.job.startDate))}` : ''}</span></button>`).join('')}</div>` : ''; }).join('');
+  return `<div class="head"><h1>Clients &amp; <em>jobs</em></h1><p class="mono">${active.length} active · ${money(total) || '$0'} under contract</p></div>
+  ${groups || '<div class="empty">No jobs yet. Mark a lead as Won and it becomes a job here.</div>'}`;
+}
+
+function viewSources() {
+  const range = S.range || 'all';
+  const from = range === '90' ? addDays(today(), -90) : range === 'year' ? today().slice(0, 4) + '-01-01' : '';
+  const pool = S.leads.filter(l => !from || (l.created || '').slice(0, 10) >= from);
+  const names = [...new Set(pool.map(l => l.source || 'Unknown'))];
+  const rows = names.map(n => {
+    const ls = pool.filter(l => (l.source || 'Unknown') === n), won = ls.filter(l => l.stage === 'won'), lost = ls.filter(l => l.stage === 'lost');
+    const wonVal = won.reduce((s, l) => s + ((l.job && l.job.contractValue) ?? l.estValue ?? 0), 0);
+    const decided = won.length + lost.length;
+    return { n, total: ls.length, open: ls.filter(isOpen).length, won: won.length, lost: lost.length, rate: decided ? Math.round(won.length / decided * 100) : null, wonVal };
+  }).sort((a, b) => b.wonVal - a.wonVal || b.total - a.total);
+  const max = Math.max(1, ...rows.map(r => r.total));
+  const detail = {};
+  pool.filter(l => l.source === 'Website' && l.sourceDetail).forEach(l => { detail[l.sourceDetail] = (detail[l.sourceDetail] || 0) + 1; });
+  const pages = Object.entries(detail).sort((a, b) => b[1] - a[1]);
+  const reasons = {};
+  pool.filter(l => l.stage === 'lost').forEach(l => { const r = l.lostReason || 'No reason given'; reasons[r] = (reasons[r] || 0) + 1; });
+  return `<div class="head"><h1>Where leads <em>come from</em></h1>
+  <select class="f" id="range"><option value="all"${range === 'all' ? ' selected' : ''}>All time</option><option value="year"${range === 'year' ? ' selected' : ''}>This year</option><option value="90"${range === '90' ? ' selected' : ''}>Last 90 days</option></select></div>
+  ${rows.length ? `<div class="tbl"><table><thead><tr><th>Source</th><th>Leads</th><th>Open</th><th>Won</th><th>Lost</th><th>Win rate</th><th>Won value</th></tr></thead><tbody>
+  ${rows.map(r => `<tr><td>${esc(r.n)}<div class="bar"><i style="width:${r.total / max * 100}%"></i></div></td><td>${r.total}</td><td>${r.open}</td><td>${r.won}</td><td>${r.lost}</td><td>${r.rate == null ? '—' : r.rate + '%'}</td><td>${money(r.wonVal) || '—'}</td></tr>`).join('')}
+  </tbody></table></div>` : '<div class="empty">No leads in this period.</div>'}
+  <p class="mono" style="margin-top:8px">Win rate = won ÷ (won + lost)</p>
+  ${pages.length ? `<div class="group"><h2>Website leads by <em>page</em></h2></div><div class="tbl"><table><tbody>${pages.map(p => `<tr><td>${esc(p[0])}</td><td>${p[1]}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  ${Object.keys(reasons).length ? `<div class="group"><h2>Why leads were <em>lost</em></h2></div><div class="tbl"><table><tbody>${Object.entries(reasons).sort((a, b) => b[1] - a[1]).map(p => `<tr><td>${esc(p[0])}</td><td>${p[1]}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+}
+
+function render() {
+  nav();
+  const v = { today: viewToday, leads: viewLeads, jobs: viewJobs, sources: viewSources }[S.view] || viewToday;
+  $('#app').innerHTML = v();
+  $('#bnav').hidden = false; $('#fab').hidden = false; $('#add-top').hidden = false; $('#logout').hidden = DEMO;
+}
+
+// ---------- lead sheet ----------
+function field(label, name, value, type = 'text', opts = {}) {
+  const attrs = `data-f="${name}"${opts.job ? ' data-job="1"' : ''}`;
+  let input;
+  if (type === 'select') input = `<select ${attrs}><option value=""></option>${opts.options.map(o => `<option${o === value ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  else if (type === 'textarea') input = `<textarea ${attrs}>${esc(value)}</textarea>`;
+  else input = `<input ${attrs} type="${type}" value="${esc(value ?? '')}"${type === 'tel' ? ' inputmode="tel"' : ''}${opts.money ? ' inputmode="numeric" placeholder="$"' : ''}${opts.list ? ` list="${opts.list}"` : ''}>`;
+  return `<label class="fld${opts.full ? ' full' : ''}">${esc(label)}${input}</label>`;
+}
+
+function renderSheet() {
+  const root = $('#sheet-root');
+  const l = S.leads.find(x => x.id === S.openId);
+  if (!l) { root.innerHTML = ''; document.body.style.overflow = ''; return; }
+  document.body.style.overflow = 'hidden';
+  const tel = digits(l.phone), j = l.job || {};
+  const map = l.address ? 'https://maps.google.com/?q=' + encodeURIComponent(l.address) : '';
+  const age = l.created ? days(l.created.slice(0, 10), today()) : 0;
+  root.innerHTML = `<div class="sheet-bg" data-close></div>
+  <aside class="sheet" role="dialog" aria-modal="true" aria-label="${esc(l.name)}">
+    <div class="sheet-top"><span class="mono">${esc(l.source || 'Lead')}${l.sourceDetail ? ' · ' + esc(l.sourceDetail) : ''} · ${age === 0 ? 'today' : age + 'd ago'}</span><button class="icon-btn" data-close>Close</button></div>
+    <h2>${esc(l.name)}</h2>
+    <div class="quick">
+      ${tel ? `<a href="tel:${esc(tel)}">Call</a><a href="sms:${esc(tel)}">Text</a>` : '<span>Call</span><span>Text</span>'}
+      ${l.email ? `<a href="mailto:${esc(l.email)}">Email</a>` : '<span>Email</span>'}
+      ${map ? `<a href="${esc(map)}" target="_blank" rel="noopener">Map</a>` : '<span>Map</span>'}
+    </div>
+
+    <div class="sec"><span class="mono">Stage</span>
+      <div class="stages">${STAGES.map(s => `<button class="${s[0]}" data-setstage="${s[0]}" aria-pressed="${l.stage === s[0]}">${esc(s[1])}</button>`).join('')}</div>
+      ${l.stage === 'lost' ? `<div style="margin-top:8px">${field('Reason lost', 'lostReason', l.lostReason, 'text', { list: 'reasons', full: true })}</div>` : ''}
+    </div>
+
+    ${isOpen(l) ? `<div class="sec"><span class="mono">Next follow-up</span><div class="fu">
+      ${field('What to do next', 'nextAction', l.nextAction, 'text', { list: 'actions' })}
+      <div class="fu-row">${field('Date', 'nextDate', l.nextDate, 'date')}</div>
+      <div class="fu-row"><button class="btn sm line" data-due="0">Today</button><button class="btn sm line" data-due="1">Tomorrow</button><button class="btn sm line" data-due="3">+3 days</button><button class="btn sm line" data-due="7">+1 week</button><button class="btn sm" data-done>Done ✓</button></div>
+    </div></div>` : ''}
+
+    ${l.stage === 'won' ? `<div class="sec"><span class="mono">Job</span>
+      <div class="stages" style="grid-template-columns:repeat(5,1fr);margin-bottom:10px">${JOB.map(s => `<button data-jobstatus="${esc(s)}" aria-pressed="${(j.status || JOB[0]) === s}">${esc(s)}</button>`).join('')}</div>
+      <div class="grid2">${field('Contract value', 'contractValue', j.contractValue, 'text', { job: 1, money: 1 })}${field('Start date', 'startDate', j.startDate, 'date', { job: 1 })}${field('Target finish', 'endDate', j.endDate, 'date', { job: 1 })}${field('Job notes', 'notes', j.notes, 'textarea', { job: 1, full: true })}</div>
+    </div>` : ''}
+
+    <div class="sec"><span class="mono">Notes</span>
+      <label class="fld">Add a note<textarea id="note" placeholder="Call notes, walkthrough findings, what they care about…"></textarea></label>
+      <p style="margin-top:6px"><button class="btn sm" data-addnote>Add note</button></p>
+      <div class="notes">${(l.notes || []).slice().reverse().map(n => `<div class="note"><time>${esc(fmtDateTime(n.at))}</time>${esc(n.text)}</div>`).join('') || '<p class="mono">No notes yet</p>'}</div>
+    </div>
+
+    <div class="sec"><span class="mono">Details <span id="saving" class="saving"></span></span>
+      <div class="grid2">
+        ${field('Name', 'name', l.name)}${field('Phone', 'phone', l.phone, 'tel')}
+        ${field('Email', 'email', l.email, 'email')}${field('City', 'city', l.city)}
+        ${field('Address', 'address', l.address, 'text', { full: true })}
+        ${field('Project type', 'projectType', l.projectType, 'select', { options: TYPES })}${field('Estimated value', 'estValue', l.estValue, 'text', { money: 1 })}
+        ${field('Source', 'source', l.source, 'select', { options: SOURCES.includes(l.source) || !l.source ? SOURCES : SOURCES.concat(l.source) })}${field('Referred by / detail', 'referredBy', l.referredBy)}
+        ${field('Project details', 'details', l.details, 'textarea', { full: true })}
+      </div>
+      ${(l.photos || []).length ? `<p style="margin-top:8px">${l.photos.map((p, i) => `<a class="btn sm line" href="${esc(p)}" target="_blank" rel="noopener">Photo ${i + 1}</a>`).join(' ')}</p>` : ''}
+    </div>
+    <div class="sec" style="display:flex;justify-content:space-between;align-items:center"><span class="mono">Created ${esc(l.created ? fmtDateTime(l.created) : '')}</span><button class="btn sm danger" data-delete>Delete lead</button></div>
+    <datalist id="actions"><option>Call back</option><option>Text to schedule walkthrough</option><option>Walkthrough at property</option><option>Send proposal</option><option>Follow up on proposal</option><option>Check in after proposal</option></datalist>
+    <datalist id="reasons"><option>Price</option><option>Went with another contractor</option><option>Project on hold</option><option>Not feasible</option><option>No response</option><option>Outside service area</option></datalist>
+  </aside>`;
+}
+
+function openLead(id) { S.openId = id; renderSheet(); }
+function closeSheet() { S.openId = null; renderSheet(); render(); }
+
+async function newLead() {
+  try {
+    const { lead } = await api('POST', { name: 'New lead', source: '', nextAction: 'Call back', nextDate: today() });
+    S.leads.push(lead); render(); openLead(lead.id);
+    setTimeout(() => { const i = document.querySelector('[data-f="name"]'); if (i) { i.focus(); i.select(); } }, 50);
+  } catch (e) { toast('Could not create lead: ' + e.message); }
+}
+
+// ---------- events ----------
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button,[data-close]'); if (!t) return;
+  const d = t.dataset;
+  if (d.view) { S.view = d.view; try { sessionStorage.setItem('dh-crm-view', S.view); } catch (x) {} render(); scrollTo(0, 0); return; }
+  if (d.goto) { S.view = d.goto; render(); return; }
+  if (d.jump) { const el = document.getElementById(d.jump); if (el) el.scrollIntoView({ behavior: 'smooth' }); return; }
+  if (d.open) { openLead(d.open); return; }
+  if ('close' in d) { closeSheet(); return; }
+  if ('new' in d || t.id === 'fab' || t.id === 'add-top') { newLead(); return; }
+  if (d.stage) { S.stage = d.stage; render(); return; }
+  if (t.id === 'logout') { netlifyIdentity.logout(); return; }
+  const id = S.openId; if (!id) return;
+  if (d.setstage) {
+    const patch = { stage: d.setstage };
+    if (d.setstage === 'won' || d.setstage === 'lost') { patch.nextAction = ''; patch.nextDate = ''; }
+    if (d.setstage === 'contacted' && !(S.leads.find(l => l.id === id) || {}).nextDate) { patch.nextAction = 'Schedule walkthrough'; patch.nextDate = addDays(today(), 2); }
+    await save(id, patch); if (d.setstage === 'won') toast('Won! It now shows under Jobs.'); return;
+  }
+  if (d.due) { await save(id, { nextDate: addDays(today(), +d.due) }); return; }
+  if ('done' in d) {
+    const l = S.leads.find(x => x.id === id);
+    await save(id, { addNote: 'Done: ' + (l.nextAction || 'follow-up'), nextAction: '', nextDate: '' });
+    toast('Logged. Set the next follow-up.'); const i = document.querySelector('[data-f="nextAction"]'); if (i) i.focus(); return;
+  }
+  if (d.jobstatus) { await save(id, { job: { status: d.jobstatus } }); return; }
+  if ('addnote' in d) { const v = $('#note').value.trim(); if (v) await save(id, { addNote: v }); return; }
+  if ('delete' in d) {
+    if (!window.confirm('Delete this lead permanently?')) return;
+    try { await api('DELETE', null, id); S.leads = S.leads.filter(l => l.id !== id); closeSheet(); toast('Deleted'); } catch (x) { toast(x.message); }
+  }
+});
+
+// Field edits save on change (a short pause after typing).
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'src') { S.source = t.value; render(); return; }
+  if (t.id === 'range') { S.range = t.value; render(); return; }
+  const f = t.dataset && t.dataset.f; if (!f || !S.openId) return;
+  const patch = t.dataset.job ? { job: { [f]: t.value } } : { [f]: t.value };
+  const rerender = ['name', 'nextDate', 'projectType', 'source'].includes(f);
+  save(S.openId, patch, { quiet: !rerender });
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { S.q = e.target.value; clearTimeout(saveTimer); saveTimer = setTimeout(() => { const pos = e.target.selectionStart; render(); const q = $('#q'); q.focus(); q.setSelectionRange(pos, pos); }, 200); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.openId) closeSheet(); });
+
+// ---------- login ----------
+function showLogin() {
+  $('#bnav').hidden = true; $('#fab').hidden = true; $('#add-top').hidden = true; $('#logout').hidden = true; $('#tabs').innerHTML = '';
+  $('#app').innerHTML = `<div class="login"><p class="mono">Dream Haven · Private</p><h1>Leads &amp; <em>jobs</em></h1><p>Log in with your website admin account.</p><button class="btn" id="login">Log in</button></div>`;
+  $('#login').onclick = () => netlifyIdentity.open('login');
+}
+
+if (DEMO) { seedDemo(); load(); }
+else if (window.netlifyIdentity) {
+  netlifyIdentity.on('init', u => u ? load() : showLogin());
+  netlifyIdentity.on('login', () => { netlifyIdentity.close(); load(); });
+  netlifyIdentity.on('logout', () => { S.leads = []; showLogin(); });
+  netlifyIdentity.init();
+} else { $('#app').innerHTML = '<div class="login"><p>Login service could not load. Check your connection and reload.</p></div>'; }
+
+// ---------- demo data (only on localhost, for testing the page) ----------
+function seedDemo() {
+  const t = today(), ago = n => addDays(t, -n) + 'T16:00:00.000Z';
+  DEMO_DB = [
+    { id: 'demo1', name: 'Maria Lopez', phone: '(909) 555-0134', email: 'maria@example.com', address: '123 Pine St, Ontario, CA', city: 'Ontario', projectType: 'ADU / Garage conversion', source: 'Website', sourceDetail: 'ADUs – Ontario', stage: 'new', estValue: null, nextAction: 'Call back (website request)', nextDate: t, created: ago(0), notes: [], details: 'Two-car detached garage, want a 1-bed for my mother.' },
+    { id: 'demo2', name: 'Jordan Lee', phone: '(310) 555-0199', city: 'Culver City', projectType: 'Kitchen remodel', source: 'Thumbtack', stage: 'proposal', estValue: 68000, nextAction: 'Follow up on proposal', nextDate: addDays(t, -2), created: ago(14), notes: [{ at: ago(5), text: 'Sent proposal with allowances. Wants quartz, open wall to dining.' }] },
+    { id: 'demo3', name: 'Nina Patel', phone: '(818) 555-0111', city: 'Encino', projectType: 'Bathroom remodel', source: 'Referral', referredBy: 'Neighbor', stage: 'walkthrough', estValue: 32000, nextAction: 'Walkthrough at property', nextDate: addDays(t, 2), created: ago(4), notes: [] },
+    { id: 'demo4', name: 'Carla Reyes', phone: '(562) 555-0177', address: 'Long Beach, CA', city: 'Long Beach', projectType: 'Whole-home renovation', source: 'Yelp', stage: 'won', estValue: 145000, created: ago(200), notes: [], job: { status: 'In progress', contractValue: 152000, startDate: addDays(t, -190), endDate: addDays(t, 30), notes: '' } },
+    { id: 'demo5', name: 'Oak Ave ADU', city: 'Redlands', projectType: 'ADU / Garage conversion', source: 'Referral', referredBy: 'Engineer partner', stage: 'won', estValue: 190000, created: ago(20), notes: [], job: { status: 'Permitting', contractValue: 190000, startDate: '', endDate: '', notes: '' } },
+    { id: 'demo6', name: 'Kevin R.', phone: '(951) 555-0150', city: 'Corona', projectType: 'Structural / Other', source: 'Google LSA', stage: 'lost', lostReason: 'Price', estValue: 18000, created: ago(40), notes: [] },
+    { id: 'demo7', name: 'Alex T.', phone: '(323) 555-0122', city: 'West Hollywood', projectType: 'Kitchen remodel', source: 'Website', sourceDetail: 'Kitchens page', stage: 'contacted', estValue: 55000, nextAction: '', nextDate: '', created: ago(6), notes: [] },
+  ];
+}
+function demoApi(method, body, id) {
+  const now = new Date().toISOString();
+  if (method === 'GET') return Promise.resolve({ leads: structuredClone(DEMO_DB) });
+  if (method === 'DELETE') { DEMO_DB = DEMO_DB.filter(l => l.id !== id); return Promise.resolve({ ok: true }); }
+  let l = method === 'POST' ? { id: 'd' + Date.now(), created: now, stage: 'new', notes: [] } : DEMO_DB.find(x => x.id === id);
+  const b = Object.assign({}, body);
+  if (b.addNote) { l.notes = (l.notes || []).concat({ at: now, text: b.addNote }); delete b.addNote; }
+  if (b.job) { l.job = Object.assign(l.job || {}, b.job); delete b.job; }
+  if (b.stage === 'won' && !l.job) l.job = { status: 'Pre-construction', contractValue: l.estValue };
+  if ('estValue' in b) b.estValue = b.estValue === '' ? null : Number(String(b.estValue).replace(/[$,]/g, ''));
+  Object.assign(l, b, { updated: now });
+  if (method === 'POST') DEMO_DB.push(l);
+  return Promise.resolve({ lead: structuredClone(l) });
+}
+})();
+</script>
+</body>
+</html>
