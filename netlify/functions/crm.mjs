@@ -43,6 +43,11 @@ export default async (req) => {
 
   if (req.method === 'POST') {
     const lead = applyChange(null, body);
+    // Imports may carry the original date the lead came in.
+    if (/^\d{4}-\d{2}-\d{2}/.test(String(body.created || ''))) {
+      const d = new Date(body.created);
+      if (!isNaN(d)) { lead.created = d.toISOString(); lead.stageHistory = [{ stage: lead.stage, at: lead.created }]; }
+    }
     await store.setJSON(`lead/${lead.id}`, lead);
     return json({ lead }, 201);
   }

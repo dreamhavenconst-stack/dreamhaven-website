@@ -266,7 +266,7 @@ function viewLeads() {
   const chips = [['open', 'Open'], ...STAGES, ['all', 'All']].map(s => `<button class="chip" data-stage="${s[0]}" aria-pressed="${S.stage === s[0]}">${esc(s[1])}<small>${cnt(s[0])}</small></button>`).join('');
   const pipe = OPEN.map(k => { const ls = pool.filter(l => l.stage === k); return `<div><span class="mono">${esc(stageName(k))}</span><b>${ls.length}</b><span class="val">${money(ls.reduce((s, l) => s + (l.estValue || 0), 0)) || '—'}</span></div>`; }).join('');
   const srcs = [...new Set(SOURCES.concat(S.leads.map(l => l.source).filter(Boolean)))];
-  return `<div class="head"><h1>Leads <em>pipeline</em></h1><button class="btn sm" data-new>+ New lead</button></div>
+  return `<div class="head"><h1>Leads <em>pipeline</em></h1><span style="display:flex;gap:6px"><button class="btn sm line" data-import>Import</button><button class="btn sm" data-new>+ New lead</button></span></div>
   <div class="pipe">${pipe}</div>
   <div class="filters"><input class="search" id="q" type="search" placeholder="Search name, phone, address, notes" value="${esc(S.q)}">
   <select class="f" id="src"><option value="">All sources</option>${srcs.map(s => `<option${s === S.source ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
@@ -386,6 +386,74 @@ function renderSheet() {
   </aside>`;
 }
 
+// ---------- import (a list of leads as JSON or CSV) ----------
+function showImport() {
+  document.body.style.overflow = 'hidden';
+  $('#sheet-root').innerHTML = `<div class="sheet-bg" data-close></div>
+  <aside class="sheet" role="dialog" aria-modal="true" aria-label="Import leads">
+    <div class="sheet-top"><span class="mono">Import leads</span><button class="icon-btn" data-close>Close</button></div>
+    <h2>Import <em>leads</em></h2>
+    <p>Choose the import file, or paste its contents below. Leads already in the CRM with the same name are skipped.</p>
+    <p><input type="file" id="imp-file" accept=".json,.csv,.txt,application/json,text/csv,text/plain"></p>
+    <label class="fld">Or paste here<textarea id="imp-text" style="min-height:160px" placeholder='[{"name": "...", "phone": "...", ...}]'></textarea></label>
+    <p id="imp-status" class="mono" style="margin:10px 0"></p>
+    <button class="btn" data-doimport>Import</button>
+  </aside>`;
+  $('#imp-file').onchange = async e => { const f = e.target.files[0]; if (f) { $('#imp-text').value = await f.text(); previewImport(); } };
+  $('#imp-text').oninput = previewImport;
+}
+function parseCsv(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true; else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  const head = (rows.shift() || []).map(h => h.trim());
+  return rows.filter(r => r.some(x => x.trim())).map(r => {
+    const o = {}; head.forEach((h, i) => { const v = (r[i] || '').trim(); if (!v) return;
+      if (h.startsWith('job.')) { o.job = o.job || {}; o.job[h.slice(4)] = v; } else o[h] = v; });
+    return o;
+  });
+}
+function parseImport() {
+  const t = ($('#imp-text') || {}).value || '';
+  if (!t.trim()) return [];
+  const s = t.trim();
+  const data = s[0] === '[' || s[0] === '{' ? JSON.parse(s) : parseCsv(s);
+  const list = Array.isArray(data) ? data : (data.leads || []);
+  return list.filter(x => x && typeof x === 'object' && (x.name || x.phone || x.email));
+}
+const sameLead = (a, b) => String(a.name || '').trim().toLowerCase() === String(b.name || '').trim().toLowerCase();
+function previewImport() {
+  const st = $('#imp-status');
+  try { const ls = parseImport(); const dup = ls.filter(l => S.leads.some(x => sameLead(x, l))).length;
+    st.textContent = ls.length ? `${ls.length} leads found${dup ? `, ${dup} already in the CRM (will be skipped)` : ''}` : ''; }
+  catch (e) { st.textContent = 'Could not read this: ' + e.message; }
+}
+async function doImport() {
+  let ls; try { ls = parseImport(); } catch (e) { toast('Could not read the import: ' + e.message); return; }
+  const todo = ls.filter(l => !S.leads.some(x => sameLead(x, l)));
+  if (!todo.length) { toast('Nothing new to import'); return; }
+  const st = $('#imp-status'); let ok = 0, fail = 0;
+  for (const l of todo) {
+    const body = Object.assign({}, l);
+    if (Array.isArray(body.notes)) { body.addNote = body.notes.join('\n'); delete body.notes; }
+    else if (typeof body.notes === 'string') { body.addNote = body.notes; delete body.notes; }
+    try {
+      let { lead } = await api('POST', body);
+      if (body.job && lead.stage === 'won') lead = (await api('PUT', { job: body.job }, lead.id)).lead;
+      S.leads.push(lead); ok++;
+    } catch (e) { fail++; }
+    st.textContent = `Importing… ${ok + fail} of ${todo.length}`;
+  }
+  toast(`Imported ${ok} lead${ok === 1 ? '' : 's'}${fail ? `, ${fail} failed` : ''}`);
+  S.openId = null; $('#sheet-root').innerHTML = ''; document.body.style.overflow = ''; S.view = 'today'; render();
+}
+
 function openLead(id) { S.openId = id; renderSheet(); }
 function closeSheet() { S.openId = null; renderSheet(); render(); }
 
@@ -407,6 +475,8 @@ document.addEventListener('click', async e => {
   if (d.open) { openLead(d.open); return; }
   if ('close' in d) { closeSheet(); return; }
   if ('new' in d || t.id === 'fab' || t.id === 'add-top') { newLead(); return; }
+  if ('import' in d) { showImport(); return; }
+  if ('doimport' in d) { doImport(); return; }
   if (d.stage) { S.stage = d.stage; render(); return; }
   if (t.id === 'logout') { netlifyIdentity.logout(); return; }
   const id = S.openId; if (!id) return;
@@ -477,7 +547,7 @@ function demoApi(method, body, id) {
   const now = new Date().toISOString();
   if (method === 'GET') return Promise.resolve({ leads: structuredClone(DEMO_DB) });
   if (method === 'DELETE') { DEMO_DB = DEMO_DB.filter(l => l.id !== id); return Promise.resolve({ ok: true }); }
-  let l = method === 'POST' ? { id: 'd' + Date.now(), created: now, stage: 'new', notes: [] } : DEMO_DB.find(x => x.id === id);
+  let l = method === 'POST' ? { id: 'd' + Date.now() + Math.random().toString(36).slice(2, 7), created: now, stage: 'new', notes: [] } : DEMO_DB.find(x => x.id === id);
   const b = Object.assign({}, body);
   if (b.addNote) { l.notes = (l.notes || []).concat({ at: now, text: b.addNote }); delete b.addNote; }
   if (b.job) { l.job = Object.assign(l.job || {}, b.job); delete b.job; }
