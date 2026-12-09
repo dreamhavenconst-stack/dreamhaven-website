@@ -279,3 +279,88 @@ collections:
           - { label: "Our bathrooms", name: "studies", widget: "object", fields: *gallerySection }
           - { label: "Process section title", name: "processTitle", widget: "string" }
           - *faq
+
+      - name: "structural"
+        label: "Structural page"
+        file: "content/structural.json"
+        fields:
+          - *seo
+          - *hero
+          - label: "What we do"
+            name: "services"
+            widget: "object"
+            fields:
+              - { label: "Section title", name: "title", widget: "string" }
+              - { label: "Items", name: "items", widget: "list", summary: "{{fields.title}}", fields: *titleText }
+          - { label: "Engineering approach", name: "approach", widget: "object", fields: *splitFields }
+          - { label: "Process section title", name: "processTitle", widget: "string" }
+          - *faq
+
+      - name: "areas"
+        label: "Service areas (city pages for Google)"
+        file: "content/areas.json"
+        fields:
+          - label: "Service areas page (/areas/)"
+            name: "hub"
+            widget: "object"
+            collapsed: true
+            fields:
+              - *seo
+              - { label: "Small label above headline", name: "eyebrow", widget: "string" }
+              - { label: "Headline", name: "headline", widget: "string" }
+              - { label: "Intro paragraph", name: "lede", widget: "text" }
+              - { label: "Photo (also used on city pages)", name: "image", widget: "image" }
+              - { label: "Photo description", name: "imageAlt", widget: "string" }
+              - { label: "Caption under photo", name: "caption", widget: "string" }
+          - label: "Services (one page per city for each). Write {city} where the city name goes."
+            name: "services"
+            widget: "list"
+            collapsed: true
+            allow_add: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Key (don't change)", name: "key", widget: "hidden" }
+              - { label: "Web address ending (don't change once live)", name: "slug", widget: "string" }
+              - { label: "Service name", name: "name", widget: "string" }
+              - { label: "Short name", name: "short", widget: "string" }
+              - { label: "Card text on city page", name: "card", widget: "string" }
+              - { label: "Form project type", name: "formType", widget: "select", options: ["ADU / Garage conversion", "Kitchen remodel", "Bathroom remodel", "Whole-home renovation", "Structural / Other"] }
+              - { label: "Google title", name: "seoTitle", widget: "string" }
+              - { label: "Google description", name: "seoDescription", widget: "text" }
+              - { label: "Headline", name: "headline", widget: "string" }
+              - { label: "Intro paragraph", name: "lede", widget: "text" }
+              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "Photo description", name: "imageAlt", widget: "string" }
+              - { label: "What's included", name: "points", widget: "list", summary: "{{fields.title}}", fields: *titleText }
+              - label: "Questions"
+                name: "faq"
+                widget: "list"
+                summary: "{{fields.q}}"
+                fields:
+                  - { label: "Question", name: "q", widget: "string" }
+                  - { label: "Answer", name: "a", widget: "text" }
+          - label: "Cities (add a city to create its pages)"
+            name: "cities"
+            widget: "list"
+            summary: "{{fields.name}} · {{fields.county}}"
+            fields:
+              - { label: "City name", name: "name", widget: "string" }
+              - { label: "Web address ending, e.g. corona-ca (don't change once live)", name: "slug", widget: "string" }
+              - { label: "County", name: "county", widget: "select", options: ["San Bernardino County", "Riverside County", "Los Angeles County", "Orange County", "Ventura County"] }
+              - { label: "Intro about the city", name: "intro", widget: "text" }
+              - label: "Local notes (permits, programs, conditions)"
+                name: "notes"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+                  - { label: "Show on", name: "applies", widget: "select", default: "all", options: [{ label: "All pages for this city", value: "all" }, { label: "ADU page", value: "adu" }, { label: "Kitchen page", value: "kitchens" }, { label: "Bathroom page", value: "bathrooms" }, { label: "Structural page", value: "structural" }] }
+              - label: "Official city links"
+                name: "links"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: "Link text", name: "label", widget: "string" }
+                  - { label: "Address (https://...)", name: "url", widget: "string" }

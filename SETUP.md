@@ -3,7 +3,8 @@
 Live site: https://www.dreamhavenconstruction.com
 Admin (edit the site): https://www.dreamhavenconstruction.com/admin
 
-Four pages: Home, ADUs (/adu/), Kitchens (/kitchens/), Bathrooms (/bathrooms/), plus
+Five pages: Home, ADUs (/adu/), Kitchens (/kitchens/), Bathrooms (/bathrooms/),
+Structural (/structural/), the city pages under /areas/, plus
 your Scope Builder (/tools/scope-builder/) and ADU Selections (/tools/adu-selections/).
 
 ---
@@ -47,6 +48,27 @@ Leave them blank to keep prices hidden.
 
 ### Italic gold words in headlines
 Wrap a word in `<em>` and `</em>`, e.g. `What we <em>build</em>`.
+
+---
+
+## City pages for Google (Service areas)
+
+The site builds a page for every city and service, for example
+`/areas/corona-ca/kitchen-remodeling/`, plus a page per city (`/areas/corona-ca/`) and an
+overview at `/areas/`. Each form on these pages records where the lead came from, e.g.
+"Kitchens – Corona", so you can see which city pages bring work.
+
+- **Add a city:** /admin → **Service areas → Cities → Add**. Fill in the name, web
+  address ending (e.g. `pomona-ca`), county, a short intro and 2–3 local notes. Four new
+  pages appear on the next publish.
+- **Local notes** should be real and specific: the city's ADU program, permit portal,
+  fire district, zoning quirks. Add the official city link under **Official city links**.
+- **Edit the wording for a service:** /admin → **Service areas → Services**. Write `{city}`
+  wherever the city name should go.
+- Don't change a web address ending once a page is live: Google has already indexed it.
+
+After a big batch of new pages, submit `https://www.dreamhavenconstruction.com/sitemap.xml`
+in Google Search Console so Google finds them quickly.
 
 ---
 

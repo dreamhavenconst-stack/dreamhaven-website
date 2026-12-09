@@ -63,6 +63,23 @@
   to = "/#about"
   status = 301
 
+[[redirects]]
+  from = "/structural-work"
+  to = "/structural/"
+  status = 301
+[[redirects]]
+  from = "/load-bearing-wall-removal"
+  to = "/structural/"
+  status = 301
+[[redirects]]
+  from = "/service-areas"
+  to = "/areas/"
+  status = 301
+[[redirects]]
+  from = "/inland-empire"
+  to = "/areas/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

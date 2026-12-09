@@ -1,0 +1,83 @@
+{
+  "seo": {
+    "title": "Load-Bearing Wall Removal & Structural Remodeling | Dream Haven",
+    "description": "Load-bearing wall removal, beams and posts, foundation repairs and panel upgrades, built to a licensed structural engineer's design and permitted. CSLB #1127356."
+  },
+  "hero": {
+    "eyebrow": "Structural remodeling · CSLB #1127356",
+    "headline": "Open the wall. Keep the house <em>standing right</em>.",
+    "lede": "Load-bearing wall removals, beams, posts, foundation work and panel upgrades. A licensed structural engineer designs every load-bearing change, we permit it, and we build exactly what the drawings say.",
+    "image": "/images/kitchen-before-2.jpg",
+    "imageAlt": "Kitchen opened up at the framing stage, before drywall and finishes",
+    "caption": "Framing stage, before finishes"
+  },
+  "services": {
+    "title": "Structural <em>work</em> we take on",
+    "items": [
+      {
+        "title": "Load-bearing wall removal",
+        "text": "Opening a kitchen to the living room or joining two rooms, with an engineered beam and posts carrying the load down to footings."
+      },
+      {
+        "title": "Beams, posts & headers",
+        "text": "Flush or dropped beams, steel or engineered lumber, sized by the engineer for the span and the load above."
+      },
+      {
+        "title": "Foundation & footings",
+        "text": "New point-load footings under posts, slab repairs, and foundation work tied to an addition or conversion."
+      },
+      {
+        "title": "Window & door openings",
+        "text": "Widening openings and adding sliders or pocket doors in exterior and shear walls, with the headers and hardware the design calls for."
+      },
+      {
+        "title": "Electrical panel upgrades",
+        "text": "Larger service and new panels when a remodel, ADU or EV charger needs more capacity."
+      },
+      {
+        "title": "Garage & room conversions",
+        "text": "Structural upgrades when a garage or attached space becomes living area, including slab, framing and energy work."
+      }
+    ]
+  },
+  "approach": {
+    "title": "Engineering <em>first</em>, then demolition",
+    "text": "Most structural problems on remodels start with someone opening a wall to see what's inside. We do it the other way around. We check the framing, the roof or floor above, and where the load comes down before anything is cut. Then the engineer designs it, the city approves it, and we build it with temporary shoring in place.",
+    "checks": [
+      "Site visit to trace the load path before design",
+      "Licensed structural engineer's drawings and calculations",
+      "Permits pulled and inspections scheduled by us",
+      "Temporary shoring during removal",
+      "Framing and foundation inspections passed before finishes"
+    ],
+    "image": "/images/kitchen-navy-2.jpg",
+    "imageAlt": "Finished navy kitchen opened to the adjoining room",
+    "caption": "Finished kitchen with the room opened up"
+  },
+  "processTitle": "How a structural project <em>moves</em>",
+  "faq": {
+    "title": "Structural <em>questions</em>",
+    "items": [
+      {
+        "q": "How do I know if a wall is load-bearing?",
+        "a": "You can't tell reliably from the room side. It depends on the roof or floor framing above and what's below. We look at the framing during the walkthrough, and the engineer confirms it before anything is designed."
+      },
+      {
+        "q": "Do I need an engineer to remove a load-bearing wall?",
+        "a": "Yes. A licensed structural engineer sizes the beam, posts and footings and provides the calculations the building department reviews. We coordinate the engineer for you."
+      },
+      {
+        "q": "Do I need a permit?",
+        "a": "Yes. Removing or altering a load-bearing wall needs a building permit and inspections. We pull the permit and schedule every inspection."
+      },
+      {
+        "q": "Can the beam be hidden in the ceiling?",
+        "a": "Often, with a flush beam, depending on the framing direction and depth available. The engineer and I work through flush versus dropped options before the design is final."
+      },
+      {
+        "q": "How is pricing set?",
+        "a": "After the walkthrough and the engineer's design, you get a written scope and price with named allowances and an exclusions page."
+      }
+    ]
+  }
+}

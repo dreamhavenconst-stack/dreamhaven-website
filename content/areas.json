@@ -1,0 +1,577 @@
+{
+  "hub": {
+    "seo": {
+      "title": "Inland Empire Remodeling & ADU Contractor | Dream Haven Construction",
+      "description": "ADUs, kitchen and bathroom remodels and structural work in western San Bernardino and Riverside counties: Ontario, Rancho Cucamonga, Chino Hills, Corona, Riverside and more."
+    },
+    "eyebrow": "Service areas · Inland Empire",
+    "headline": "Remodeling and ADUs across the <em>western Inland Empire</em>",
+    "lede": "We design and build ADUs, kitchens, bathrooms and structural remodels in the San Bernardino and Riverside County cities closest to Los Angeles. Pick your city to see how permits work there and what we build.",
+    "image": "/images/proj-adu-02.jpg",
+    "imageAlt": "Converted garage ADU with stucco walls and black windows",
+    "caption": "Garage-to-ADU conversion"
+  },
+  "services": [
+    {
+      "key": "adu",
+      "slug": "adu-contractor",
+      "name": "ADU construction",
+      "short": "ADUs",
+      "card": "Garage conversions and detached ADUs in {city}",
+      "formType": "ADU / Garage conversion",
+      "seoTitle": "ADU Contractor in {city}, CA | Dream Haven Construction",
+      "seoDescription": "Garage conversions and detached ADUs in {city}: feasibility, design, engineering, permits and construction under one contract. Licensed CA contractor CSLB #1127356.",
+      "headline": "ADUs and garage conversions in <em>{city}</em>",
+      "lede": "A legal, permitted unit for rental income or family, built in your garage or your backyard. We check feasibility on your lot, design it, coordinate engineering, take it through {city} plan check and build it.",
+      "image": "/images/proj-adu-02.jpg",
+      "imageAlt": "Converted garage ADU with stucco walls and black windows",
+      "points": [
+        {
+          "title": "Feasibility on your lot",
+          "text": "Setbacks, utilities, slab and structure checked at the walkthrough, so you know what fits before paying for design."
+        },
+        {
+          "title": "Design that fits the house",
+          "text": "Layout, finishes and 3D renderings, matched to the main house where the city asks for it."
+        },
+        {
+          "title": "Engineering & Title 24",
+          "text": "Structural and energy work coordinated with licensed engineers, so plan check comments are answered properly."
+        },
+        {
+          "title": "Utilities planned early",
+          "text": "Water, sewer, power and panel capacity sized up front, since they move the price more than anything else."
+        },
+        {
+          "title": "Permits handled",
+          "text": "We submit, answer corrections and schedule every inspection with the city and fire authority."
+        },
+        {
+          "title": "Fixed written scope",
+          "text": "Named allowances and a written exclusions page, so the price you sign is the price you plan for."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Can I build an ADU in {city}?",
+          "a": "On most single-family lots, yes. California law requires cities to approve qualifying ADUs. What varies is setbacks, height, utility and fire requirements on your parcel, and we confirm those at the walkthrough."
+        },
+        {
+          "q": "Garage conversion or detached ADU?",
+          "a": "A conversion reuses an existing structure and is usually faster. A detached unit gives more freedom on size and layout. We price both for your lot when both are possible."
+        },
+        {
+          "q": "Do you work with pre-approved city ADU plans?",
+          "a": "Yes, when one fits your lot and goals. A pre-approved plan still needs a site-specific plan and utility design, and we handle that part."
+        }
+      ]
+    },
+    {
+      "key": "kitchens",
+      "slug": "kitchen-remodeling",
+      "name": "Kitchen remodeling",
+      "short": "Kitchens",
+      "card": "Design-first kitchen remodels in {city}",
+      "formType": "Kitchen remodel",
+      "seoTitle": "Kitchen Remodeling in {city}, CA | Dream Haven Construction",
+      "seoDescription": "Design-first kitchen remodels in {city}: layouts, cabinetry, wall removal, electrical and permits, with 3D renderings before you build. Licensed CA contractor CSLB #1127356.",
+      "headline": "Kitchen remodels in <em>{city}</em>, designed before we build",
+      "lede": "Layout, cabinetry, lighting and finishes planned together, with 3D renderings before anything is ordered. When the right kitchen means opening a wall, the engineer designs it and we permit it with {city}.",
+      "image": "/images/kitchen-navy-1.jpg",
+      "imageAlt": "Finished navy kitchen with brass hardware",
+      "points": [
+        {
+          "title": "Layout redesign",
+          "text": "Storage, circulation and work zones reworked around how your household cooks."
+        },
+        {
+          "title": "Opening walls",
+          "text": "Load-bearing wall removal with an engineered beam so the kitchen opens to the living space."
+        },
+        {
+          "title": "Cabinetry",
+          "text": "Custom and semi-custom cabinets drawn to the inch before they're ordered."
+        },
+        {
+          "title": "Counters & tile",
+          "text": "Stone, quartz and tile chosen together with cabinet and lighting selections."
+        },
+        {
+          "title": "Electrical & lighting",
+          "text": "New circuits, panel upgrades when needed, and layered lighting."
+        },
+        {
+          "title": "Plumbing & appliances",
+          "text": "Sink and range relocation, gas lines, venting and installation."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Do I need a permit for a kitchen remodel in {city}?",
+          "a": "If the work changes electrical, plumbing, gas or walls, almost always yes. We pull the permit and schedule inspections."
+        },
+        {
+          "q": "Can you remove the wall between my kitchen and family room?",
+          "a": "Often, yes. If it's load-bearing, a licensed structural engineer designs the beam and posts and we build to that design."
+        },
+        {
+          "q": "Do you help with design and finishes?",
+          "a": "Yes. Design is part of the job. We build a finish schedule with you and tie each selection to a named allowance in the contract."
+        }
+      ]
+    },
+    {
+      "key": "bathrooms",
+      "slug": "bathroom-remodeling",
+      "name": "Bathroom remodeling",
+      "short": "Bathrooms",
+      "card": "Showers, layouts and waterproofing in {city}",
+      "formType": "Bathroom remodel",
+      "seoTitle": "Bathroom Remodeling in {city}, CA | Dream Haven Construction",
+      "seoDescription": "Bathroom remodels in {city}: walk-in showers, tub-to-shower conversions, layout changes and waterproofing done to spec, permitted and inspected. CSLB #1127356.",
+      "headline": "Bathroom remodels in <em>{city}</em>, built watertight first",
+      "lede": "Primary suites and hall baths with layouts that work, waterproofing done to spec and tile set with care. The parts you can't see are the parts we take most seriously.",
+      "image": "/images/bath-plaster-arch.jpg",
+      "imageAlt": "Plaster bathroom with arched shower wall, stone vessel sink and brass fixtures",
+      "points": [
+        {
+          "title": "Layout changes",
+          "text": "Moving the toilet, vanity or shower, or borrowing space from a closet."
+        },
+        {
+          "title": "Walk-in & curbless showers",
+          "text": "Sloped floors, linear drains and glass planned at the framing stage."
+        },
+        {
+          "title": "Tub-to-shower conversions",
+          "text": "Replace an unused tub with a larger, easier-to-use shower."
+        },
+        {
+          "title": "Waterproofing to spec",
+          "text": "Membranes, flood tests and slopes done to the manufacturer's system, not by habit."
+        },
+        {
+          "title": "Tile & stone",
+          "text": "Layouts drawn in advance so cuts and grout lines land where they should."
+        },
+        {
+          "title": "Ventilation & lighting",
+          "text": "Properly sized exhaust, vanity lighting and dedicated circuits."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does a bathroom remodel in {city} need a permit?",
+          "a": "If plumbing, electrical, ventilation or walls change, yes. We pull it and schedule the inspections."
+        },
+        {
+          "q": "Can you convert my tub into a walk-in shower?",
+          "a": "Yes. We check the drain location and floor framing first so the shower floor slopes correctly."
+        },
+        {
+          "q": "How long does a bathroom remodel take?",
+          "a": "It depends on scope and on selections arriving on time. You get a schedule with the written scope, before work starts."
+        }
+      ]
+    },
+    {
+      "key": "structural",
+      "slug": "structural-remodeling",
+      "name": "Structural remodeling",
+      "short": "Structural",
+      "card": "Load-bearing walls, beams and footings in {city}",
+      "formType": "Structural / Other",
+      "seoTitle": "Load-Bearing Wall Removal in {city}, CA | Dream Haven Construction",
+      "seoDescription": "Load-bearing wall removal, beams, posts, footings and panel upgrades in {city}, built to a licensed structural engineer's design and permitted. CSLB #1127356.",
+      "headline": "Load-bearing walls and structural work in <em>{city}</em>",
+      "lede": "Opening a kitchen, joining two rooms or adding a wide door means changing how the house carries its load. A licensed structural engineer designs every load-bearing change, we take it through {city} plan check, and we build it with shoring in place.",
+      "image": "/images/kitchen-before-2.jpg",
+      "imageAlt": "Kitchen opened up at the framing stage, before drywall and finishes",
+      "points": [
+        {
+          "title": "Load-bearing wall removal",
+          "text": "Engineered beam and posts carrying the load down to new footings."
+        },
+        {
+          "title": "Flush or dropped beams",
+          "text": "Steel or engineered lumber, sized for the span and what sits above."
+        },
+        {
+          "title": "Footings & foundation",
+          "text": "Point-load footings, slab repair and foundation work tied to the design."
+        },
+        {
+          "title": "Wider openings",
+          "text": "New headers for sliders, pocket doors and larger windows."
+        },
+        {
+          "title": "Panel upgrades",
+          "text": "More electrical capacity for remodels, ADUs and EV charging."
+        },
+        {
+          "title": "Permits & inspections",
+          "text": "Framing and foundation inspections passed before anything is closed up."
+        }
+      ],
+      "faq": [
+        {
+          "q": "How do I know if a wall in my {city} home is load-bearing?",
+          "a": "It depends on the roof or floor framing above. We check during the walkthrough and the engineer confirms before anything is designed."
+        },
+        {
+          "q": "Do I need an engineer and a permit?",
+          "a": "Yes to both for a load-bearing change. We coordinate the engineer, submit to the building department and schedule inspections."
+        },
+        {
+          "q": "Can the beam be hidden in the ceiling?",
+          "a": "Often, with a flush beam, depending on the framing direction and depth. We work through the options with the engineer before the design is final."
+        }
+      ]
+    }
+  ],
+  "cities": [
+    {
+      "name": "Chino Hills",
+      "slug": "chino-hills-ca",
+      "county": "San Bernardino County",
+      "intro": "Chino Hills sits at the western edge of San Bernardino County, closest to Los Angeles and Orange County. Hillside lots and fire district review are part of planning work here.",
+      "notes": [
+        {
+          "title": "Fire district sign-off first",
+          "text": "Chino Valley Fire District reviews ADUs and other new construction, and the city won't issue the building permit until the fire permit is approved. We submit to both and track them together.",
+          "applies": "adu"
+        },
+        {
+          "title": "City ADU code",
+          "text": "ADU standards are in Chino Hills Municipal Code section 16.10.140, which the city summarizes in an ADU handout. We check setbacks, height and parking against it at the walkthrough.",
+          "applies": "adu"
+        },
+        {
+          "title": "Sloped and hillside lots",
+          "text": "On sloped lots, grading, drainage and foundation design can drive the scope of an ADU or addition. We look at the grade at the first visit, not after design.",
+          "applies": "all"
+        }
+      ],
+      "links": [
+        {
+          "label": "Chino Hills ADU handout",
+          "url": "https://chinohills.org/DocumentCenter/View/17149/Accessory-Dwelling-Unit-ADU-Handout-"
+        },
+        {
+          "label": "Chino Valley Fire District ADU submittal guide",
+          "url": "https://chinovalleyfire.org/wp-content/uploads/2024/04/cvfd-ADU-Submittal-Process-Guideline_Final_04.09.24.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Chino",
+      "slug": "chino-ca",
+      "county": "San Bernardino County",
+      "intro": "Chino mixes older neighborhoods with newer tracts in The Preserve. Remodels range from opening up older floor plans to adding a unit in the backyard.",
+      "notes": [
+        {
+          "title": "City-approved ADU plans",
+          "text": "The City of Chino publishes approved ADU plans on its planning page. When one fits your lot, we prepare the site plan and utility design around it.",
+          "applies": "adu"
+        },
+        {
+          "title": "Fire district review",
+          "text": "Chino Valley Fire District reviews ADUs in Chino, and the city won't issue a building permit before the fire permit. We run both submittals in parallel.",
+          "applies": "adu"
+        },
+        {
+          "title": "Opening older floor plans",
+          "text": "Older homes often have closed kitchens. Removing the wall between kitchen and living room is a structural change that needs an engineer and a permit, and we handle both.",
+          "applies": "all"
+        }
+      ],
+      "links": [
+        {
+          "label": "Chino planning applications & ADU plans",
+          "url": "https://cityofchino.org/213"
+        },
+        {
+          "label": "Chino Valley Fire District ADU submittal guide",
+          "url": "https://chinovalleyfire.org/wp-content/uploads/2024/04/cvfd-ADU-Submittal-Process-Guideline_Final_04.09.24.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Ontario",
+      "slug": "ontario-ca",
+      "county": "San Bernardino County",
+      "intro": "Ontario has both older central neighborhoods and large new communities like Ontario Ranch. It's one of the more active ADU cities in the western Inland Empire.",
+      "notes": [
+        {
+          "title": "Pre-approved detached ADU plans",
+          "text": "Ontario offers detached ADU plans the city has approved within the current California Building Code cycle. We compare them against a custom design for your lot and goals.",
+          "applies": "adu"
+        },
+        {
+          "title": "Ontario's ADU rules",
+          "text": "ADU regulations are in section 5.03.010 of the Ontario Development Code. We check your lot against them before you pay for design.",
+          "applies": "adu"
+        },
+        {
+          "title": "Permits through the building department",
+          "text": "Kitchens, baths and structural changes go through Ontario's Building Department plan review and inspections. We prepare drawings, submit and schedule inspections.",
+          "applies": "all"
+        }
+      ],
+      "links": [
+        {
+          "label": "Ontario ADU information",
+          "url": "https://www.ontarioca.gov/government/community-development/building/accessory-dwelling-units-adus"
+        },
+        {
+          "label": "Ontario Building Department",
+          "url": "https://ontarioca.gov/building"
+        }
+      ]
+    },
+    {
+      "name": "Upland",
+      "slug": "upland-ca",
+      "county": "San Bernardino County",
+      "intro": "Upland runs from older homes near downtown up to foothill neighborhoods. Fire zone mapping in the foothills can change what can be built and how.",
+      "notes": [
+        {
+          "title": "Permit-ready ADU plan",
+          "text": "Upland offers pre-approved ADU plans, including a 745 sq ft two-bedroom, two-bath detached unit. They're drawn for side and rear setbacks of at least five feet, and you still need a site-specific plan.",
+          "applies": "adu"
+        },
+        {
+          "title": "High fire zones",
+          "text": "The city's pre-approved ADU plans can't be used in high fire zone areas. There, plans must be professionally drawn to fire-zone construction requirements, which we coordinate.",
+          "applies": "adu"
+        },
+        {
+          "title": "Online permit portal",
+          "text": "Upland takes permit applications through its online CSS portal. We set up and manage the application for you.",
+          "applies": "all"
+        }
+      ],
+      "links": [
+        {
+          "label": "Upland pre-approved ADU plans",
+          "url": "https://uplandca.gov/development_services/building_safety/pre_approved_adu_plans.php"
+        }
+      ]
+    },
+    {
+      "name": "Rancho Cucamonga",
+      "slug": "rancho-cucamonga-ca",
+      "county": "San Bernardino County",
+      "intro": "Rancho Cucamonga has larger lots than most of Los Angeles, which often leaves room for a detached ADU, and many established neighborhoods with kitchens and baths ready for an update.",
+      "notes": [
+        {
+          "title": "City ADU handbook",
+          "text": "Rancho Cucamonga publishes an ADU handbook that walks through ADU types and whether one can be built on your property. Standards are in Development Code chapter 17.100.",
+          "applies": "adu"
+        },
+        {
+          "title": "Room for detached units",
+          "text": "Where the lot allows, a detached ADU gives more layout freedom than a conversion. We price both when both fit your lot.",
+          "applies": "adu"
+        },
+        {
+          "title": "Engineering on structural changes",
+          "text": "Opening walls in two-story homes means checking the floor and roof framing above. Every load-bearing change gets an engineer's design.",
+          "applies": "all"
+        }
+      ],
+      "links": [
+        {
+          "label": "Rancho Cucamonga ADU handbook",
+          "url": "https://cityofrc.us/sites/default/files/2024-06/RC%20ADU%20Handbook_Updated%205.21.24.pdf"
+        }
+      ]
+    },
+    {
+      "name": "Fontana",
+      "slug": "fontana-ca",
+      "county": "San Bernardino County",
+      "intro": "Fontana has grown fast, with established neighborhoods and newer tracts in the north. ADUs, kitchen updates and room reconfigurations are all common projects here.",
+      "notes": [
+        {
+          "title": "Standard ADU plans",
+          "text": "Under AB 1332, Fontana lists pre-approved ADU plans with designer contacts, such as a 462 sq ft one-bedroom and a 738 sq ft two-bedroom detached unit. They still need site-specific information and a permit.",
+          "applies": "adu"
+        },
+        {
+          "title": "Pre-alteration inspection",
+          "text": "For room additions, Fontana Building & Safety requires a pre-alteration inspection before plans go in for plan check. We plan the schedule around it.",
+          "applies": "structural"
+        },
+        {
+          "title": "Building & Safety",
+          "text": "Permits and inspections run through Fontana Building & Safety on Sierra Avenue. We submit and schedule inspections for you.",
+          "applies": "all"
+        }
+      ],
+      "links": [
+        {
+          "label": "Fontana standard ADU plans",
+          "url": "https://arts.fontanaca.gov/3710/Standard-ADU-Plans"
+        },
+        {
+          "label": "Fontana room addition submittal requirements",
+          "url": "https://www.fontanaca.gov/DocumentCenter/View/43921/Room-Addition-Plan-Submittal-Requirements-"
+        }
+      ]
+    },
+    {
+      "name": "Eastvale",
+      "slug": "eastvale-ca",
+      "county": "Riverside County",
+      "intro": "Eastvale is mostly 2000s-era tract homes on the Riverside County side of the Chino Valley. Kitchens and baths from that era are ready for updates, and many families want an ADU.",
+      "notes": [
+        {
+          "title": "Online permits",
+          "text": "Most permit types in Eastvale are submitted online through the Eastvale Permit Portal. We set up the record, upload drawings and track corrections.",
+          "applies": "all"
+        },
+        {
+          "title": "ADU permit path",
+          "text": "Eastvale's ADU ordinance (section 120.04.010) uses an ADU permit plus a building permit, unless the unit qualifies under state criteria for a building permit alone. We choose the right path for your project.",
+          "applies": "adu"
+        },
+        {
+          "title": "Inspections and Fridays",
+          "text": "Eastvale City Hall is closed Fridays, and inspections must be requested by 3 p.m. the working day before. We build that into the schedule.",
+          "applies": "all"
+        }
+      ],
+      "links": [
+        {
+          "label": "Eastvale Building Safety",
+          "url": "https://www.eastvaleca.gov/government/community-development-department/building-safety"
+        }
+      ]
+    },
+    {
+      "name": "Jurupa Valley",
+      "slug": "jurupa-valley-ca",
+      "county": "Riverside County",
+      "intro": "Jurupa Valley has larger, often semi-rural lots, many with room for a detached ADU, workshop or barn alongside the main house.",
+      "notes": [
+        {
+          "title": "Permit-ready ADU program",
+          "text": "Jurupa Valley's PRADU program offers four detached ADU prototype plans in three exterior styles, pre-reviewed by the Building and Planning Divisions.",
+          "applies": "adu"
+        },
+        {
+          "title": "City ADU rules",
+          "text": "ADU standards are in section 9.240.290 of the municipal code, and the city publishes an ADU handbook in English and Spanish.",
+          "applies": "adu"
+        },
+        {
+          "title": "Big lots, longer utility runs",
+          "text": "On large lots, the distance from the main house to the ADU for water, sewer and power often drives cost. We measure it at the first visit.",
+          "applies": "all"
+        }
+      ],
+      "links": [
+        {
+          "label": "Jurupa Valley ADUs & PRADU plans",
+          "url": "https://jurupavalley.org/466/Accessory-Dwelling-Units"
+        }
+      ]
+    },
+    {
+      "name": "Norco",
+      "slug": "norco-ca",
+      "county": "Riverside County",
+      "intro": "Norco is built around animal keeping, and the zoning reflects it. Any ADU or addition here has to be planned around the lot's required animal-keeping area.",
+      "notes": [
+        {
+          "title": "Animal-keeping area comes first",
+          "text": "Norco requires lots without a recorded primary animal-keeping area to keep open space of 576 sq ft per allowed animal unit. An ADU has to be placed without eating into it, so we lay that out first.",
+          "applies": "adu"
+        },
+        {
+          "title": "Separate meter and address",
+          "text": "Detached ADUs in Norco need a separate water meter and a separate address. We include both in the utility plan and the price.",
+          "applies": "adu"
+        },
+        {
+          "title": "City ADU code",
+          "text": "Norco's ADU rules are in Municipal Code chapter 18.30.46, with an ADU checklist and submittal requirements from the city.",
+          "applies": "adu"
+        }
+      ],
+      "links": [
+        {
+          "label": "Norco planning applications & ADU checklist",
+          "url": "https://www.norco.ca.us/departments/planning/applications-forms"
+        }
+      ]
+    },
+    {
+      "name": "Corona",
+      "slug": "corona-ca",
+      "county": "Riverside County",
+      "intro": "Corona ranges from older homes near downtown to hillside neighborhoods in the south. Both bring their own questions on permits, slopes and fire zones.",
+      "notes": [
+        {
+          "title": "Zoning check before design",
+          "text": "Corona asks owners to confirm with the Planning Division that an ADU or JADU is allowed on the property before starting. ADU rules are in Corona Municipal Code chapter 17.85.",
+          "applies": "adu"
+        },
+        {
+          "title": "Fire hazard zones",
+          "text": "Some Corona neighborhoods fall in fire hazard severity zones with added construction requirements. We check the map for your address before design.",
+          "applies": "all"
+        },
+        {
+          "title": "City Hall hours",
+          "text": "Corona City Hall is open Monday through Thursday and closed Fridays. We plan submittals and inspections around that.",
+          "applies": "all"
+        }
+      ],
+      "links": [
+        {
+          "label": "Corona ADU guide sheet",
+          "url": "https://coronaca.gov/home/showpublisheddocument/22662/638657218292170000"
+        },
+        {
+          "label": "Corona Building Division construction standards",
+          "url": "https://coronaca.gov/government/departments-divisions/building-division/construction-standards"
+        }
+      ]
+    },
+    {
+      "name": "Riverside",
+      "slug": "riverside-ca",
+      "county": "Riverside County",
+      "intro": "Riverside has some of the oldest housing in the Inland Empire, including historic districts, alongside postwar and newer neighborhoods. Older homes often need structural and electrical upgrades as part of a remodel.",
+      "notes": [
+        {
+          "title": "DWELL Riverside ADU plans",
+          "text": "Riverside's DWELL program offers pre-approved ADU plans with customizable exterior finishes. Initial plan review for them is three business days, but flood zones and historic designations don't qualify.",
+          "applies": "adu"
+        },
+        {
+          "title": "Historic properties",
+          "text": "ADUs and changes on historic properties are reviewed under the city's Cultural Resources Ordinance. We plan the design around them from the start.",
+          "applies": "all"
+        },
+        {
+          "title": "Older homes, older systems",
+          "text": "Kitchen and bath remodels in older Riverside homes often uncover undersized panels and old wiring. We check both at the walkthrough so they're in the scope, not a surprise.",
+          "applies": "all"
+        }
+      ],
+      "links": [
+        {
+          "label": "Riverside permit-ready ADU plans",
+          "url": "https://riversideca.gov/cedd/node/3151"
+        },
+        {
+          "label": "DWELL Riverside",
+          "url": "https://riversideca.gov/ADU"
+        }
+      ]
+    }
+  ]
+}
