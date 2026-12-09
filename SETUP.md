@@ -67,6 +67,13 @@ Every request sent through the website form shows up as a new lead automatically
 "call back" reminder for that day. Leads from Thumbtack, Yelp, Google, referrals and Payless:
 tap **+** and enter them. Requests sent before the CRM went live stay in Netlify → Forms.
 
+**Calendar sync:** on Today, tap **Sync to calendar** and subscribe from your iPhone or
+Google Calendar. Follow-ups (with an optional time), job start dates and target finish
+dates appear in the "Dream Haven CRM" calendar and update on their own. The link is
+private; **Make a new link** turns the old one off.
+
+**Import:** Leads → **Import** takes a list of leads as a JSON or CSV file.
+
 Data is stored privately on Netlify (Blobs), not in GitHub. One-time safety check in
 Netlify: **Site configuration → Identity → Registration** should be **Invite only**.
 Optional: add an environment variable `CRM_ALLOWED_EMAILS` with your email so only you can

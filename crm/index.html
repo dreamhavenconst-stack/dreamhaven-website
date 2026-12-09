@@ -165,6 +165,7 @@ const today = () => { const d = new Date(); return new Date(d.getTime() - d.getT
 const addDays = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 const fmtDate = iso => iso ? new Date(iso.length === 10 ? iso + 'T12:00:00' : iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
 const fmtDateTime = iso => new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const fmtTime = t => { const [h, m] = t.split(':').map(Number); return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? 'am' : 'pm'); };
 const money = n => n == null || n === '' ? '' : '$' + Number(n).toLocaleString('en-US');
 const digits = p => String(p || '').replace(/[^\d+]/g, '');
 const days = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
@@ -177,10 +178,10 @@ try { S.view = sessionStorage.getItem('dh-crm-view') || 'today'; } catch (e) {}
 
 // ---------- API ----------
 async function token() { const u = window.netlifyIdentity && netlifyIdentity.currentUser(); return u ? u.jwt() : null; }
-async function api(method, body, id) {
-  if (DEMO) return demoApi(method, body, id);
+async function api(method, body, id, query) {
+  if (DEMO) return query ? Promise.resolve({ key: 'demo-key-0123456789' }) : demoApi(method, body, id);
   const t = await token();
-  const r = await fetch('/api/crm' + (id ? '?id=' + encodeURIComponent(id) : ''), {
+  const r = await fetch('/api/crm' + (id ? '?id=' + encodeURIComponent(id) : query ? '?' + query : ''), {
     method, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t }, body: body ? JSON.stringify(body) : undefined,
   });
   const data = await r.json().catch(() => ({}));
@@ -188,7 +189,11 @@ async function api(method, body, id) {
   return data;
 }
 async function load() {
-  try { S.leads = (await api('GET')).leads || []; render(); }
+  try {
+    S.leads = (await api('GET')).leads || []; render();
+    const m = location.hash.match(/^#lead=([a-z0-9]+)$/);
+    if (m && S.leads.some(l => l.id === m[1])) { openLead(m[1]); history.replaceState(null, '', location.pathname); }
+  }
   catch (e) { $('#app').innerHTML = `<div class="login"><h2>Couldn't load the CRM</h2><p>${esc(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div>`; }
 }
 let saveTimer = null;
@@ -209,7 +214,7 @@ const isOpen = l => OPEN.includes(l.stage);
 const overdue = l => isOpen(l) && l.nextDate && l.nextDate < today();
 const dueToday = l => isOpen(l) && l.nextDate === today();
 const noNext = l => isOpen(l) && !l.nextDate;
-const byNext = (a, b) => (a.nextDate || '9999').localeCompare(b.nextDate || '9999') || (b.created || '').localeCompare(a.created || '');
+const byNext = (a, b) => ((a.nextDate || '9999') + (a.nextTime || '99')).localeCompare((b.nextDate || '9999') + (b.nextTime || '99')) || (b.created || '').localeCompare(a.created || '');
 const byNew = (a, b) => (b.created || '').localeCompare(a.created || '');
 
 // ---------- rendering ----------
@@ -228,20 +233,20 @@ function card(l) {
     <span class="nm">${esc(l.name)}</span>
     <span class="meta"><span class="pill s-${esc(l.stage)}">${esc(stageName(l.stage))}</span>${value != null ? `<span class="val">${money(value)}</span>` : ''}</span>
     <span class="sub">${esc(sub) || '&nbsp;'}</span>
-    ${isOpen(l) ? `<span class="next${od ? ' overdue' : ''}">${nxt ? `${l.nextDate ? `<strong>${od ? 'Overdue · ' : ''}${esc(fmtDate(l.nextDate))}</strong> · ` : ''}${esc(l.nextAction || 'Follow up')}` : 'No follow-up set'}</span>` : ''}
+    ${isOpen(l) ? `<span class="next${od ? ' overdue' : ''}">${nxt ? `${l.nextDate ? `<strong>${od ? 'Overdue · ' : ''}${esc(fmtDate(l.nextDate))}${l.nextTime ? ' ' + esc(fmtTime(l.nextTime)) : ''}</strong> · ` : ''}${esc(l.nextAction || 'Follow up')}` : 'No follow-up set'}</span>` : ''}
   </button>`;
 }
 const listOf = (arr, empty) => arr.length ? `<div class="list">${arr.map(card).join('')}</div>` : `<div class="empty">${empty}</div>`;
 
 function viewToday() {
   const od = S.leads.filter(overdue).sort(byNext);
-  const td = S.leads.filter(dueToday).sort(byNew);
+  const td = S.leads.filter(dueToday).sort(byNext);
   const fresh = S.leads.filter(l => l.stage === 'new' && noNext(l)).sort(byNew);
   const soon = S.leads.filter(l => isOpen(l) && l.nextDate > today() && l.nextDate <= addDays(today(), 7)).sort(byNext);
   const loose = S.leads.filter(l => noNext(l) && l.stage !== 'new').sort(byNew);
   const openVal = S.leads.filter(isOpen).reduce((s, l) => s + (l.estValue || 0), 0);
   const d = new Date();
-  return `<div class="head"><div><p class="mono">${esc(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}</p><h1>Today's <em>follow-ups</em></h1></div></div>
+  return `<div class="head"><div><p class="mono">${esc(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}</p><h1>Today's <em>follow-ups</em></h1></div><button class="btn sm line" data-calendar>Sync to calendar</button></div>
   <div class="stats">
     <button class="stat${od.length ? ' alert' : ''}" data-jump="overdue"><b>${od.length}</b><span class="mono">Overdue</span></button>
     <button class="stat" data-jump="due"><b>${td.length + fresh.length}</b><span class="mono">Due today</span></button>
@@ -354,7 +359,7 @@ function renderSheet() {
 
     ${isOpen(l) ? `<div class="sec"><span class="mono">Next follow-up</span><div class="fu">
       ${field('What to do next', 'nextAction', l.nextAction, 'text', { list: 'actions' })}
-      <div class="fu-row">${field('Date', 'nextDate', l.nextDate, 'date')}</div>
+      <div class="fu-row">${field('Date', 'nextDate', l.nextDate, 'date')}${field('Time (optional)', 'nextTime', l.nextTime, 'time')}</div>
       <div class="fu-row"><button class="btn sm line" data-due="0">Today</button><button class="btn sm line" data-due="1">Tomorrow</button><button class="btn sm line" data-due="3">+3 days</button><button class="btn sm line" data-due="7">+1 week</button><button class="btn sm" data-done>Done ✓</button></div>
     </div></div>` : ''}
 
@@ -384,6 +389,33 @@ function renderSheet() {
     <datalist id="actions"><option>Call back</option><option>Text to schedule walkthrough</option><option>Walkthrough at property</option><option>Send proposal</option><option>Follow up on proposal</option><option>Check in after proposal</option></datalist>
     <datalist id="reasons"><option>Price</option><option>Went with another contractor</option><option>Project on hold</option><option>Not feasible</option><option>No response</option><option>Outside service area</option></datalist>
   </aside>`;
+}
+
+// ---------- calendar sync (subscription link) ----------
+async function showCalendar(reset) {
+  document.body.style.overflow = 'hidden';
+  const root = $('#sheet-root');
+  root.innerHTML = `<div class="sheet-bg" data-close></div><aside class="sheet" role="dialog" aria-modal="true" aria-label="Calendar sync"><div class="sheet-top"><span class="mono">Calendar sync</span><button class="icon-btn" data-close>Close</button></div><p class="mono">Loading…</p></aside>`;
+  let key;
+  try { key = (await api(reset ? 'POST' : 'GET', null, null, 'action=calendar-key' + (reset ? '&reset=1' : ''))).key; }
+  catch (e) { root.querySelector('.sheet p').textContent = 'Could not load the calendar link: ' + e.message; return; }
+  const feed = location.origin + '/api/crm-calendar.ics?key=' + key;
+  const webcal = feed.replace(/^https?:/, 'webcal:');
+  const google = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(webcal);
+  root.querySelector('.sheet').innerHTML = `<div class="sheet-top"><span class="mono">Calendar sync</span><button class="icon-btn" data-close>Close</button></div>
+    <h2>Follow-ups in your <em>calendar</em></h2>
+    <p>Subscribe once and your calendar shows every follow-up date, plus job start and finish dates. When you change a date here, the calendar updates on its own.</p>
+    <div class="sec"><span class="mono">iPhone / Mac calendar</span>
+      <p><a class="btn" href="${esc(webcal)}">Add to iPhone Calendar</a></p>
+      <p class="mono">Tap it, then tap Subscribe. To refresh faster: Settings → Calendar → Accounts → Fetch New Data → Every 15 minutes.</p></div>
+    <div class="sec"><span class="mono">Google Calendar</span>
+      <p><a class="btn" href="${esc(google)}" target="_blank" rel="noopener">Add to Google Calendar</a></p>
+      <p class="mono">Google refreshes subscribed calendars on its own schedule, usually every few hours.</p></div>
+    <div class="sec"><span class="mono">Private link</span>
+      <label class="fld">Anyone with this link can see your follow-ups. Don't share it.<input id="cal-link" readonly value="${esc(feed)}"></label>
+      <p style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm line" data-copycal>Copy link</button><button class="btn sm danger" data-resetcal>Make a new link</button></p>
+      <p class="mono">A new link turns the old one off. You'd then subscribe again.</p></div>
+    <div class="sec"><span class="mono">Tip</span><p>Add a time to a follow-up (for example a walkthrough at 10:00) and it shows as a 1-hour event with a reminder 30 minutes before. Without a time it shows as an all-day item.</p></div>`;
 }
 
 // ---------- import (a list of leads as JSON or CSV) ----------
@@ -476,6 +508,9 @@ document.addEventListener('click', async e => {
   if ('close' in d) { closeSheet(); return; }
   if ('new' in d || t.id === 'fab' || t.id === 'add-top') { newLead(); return; }
   if ('import' in d) { showImport(); return; }
+  if ('calendar' in d) { showCalendar(false); return; }
+  if ('copycal' in d) { const i = $('#cal-link'); try { await navigator.clipboard.writeText(i.value); toast('Link copied'); } catch (x) { i.select(); } return; }
+  if ('resetcal' in d) { if (window.confirm('Make a new link? Calendars using the old link will stop updating.')) showCalendar(true); return; }
   if ('doimport' in d) { doImport(); return; }
   if (d.stage) { S.stage = d.stage; render(); return; }
   if (t.id === 'logout') { netlifyIdentity.logout(); return; }
@@ -507,7 +542,7 @@ document.addEventListener('change', e => {
   if (t.id === 'range') { S.range = t.value; render(); return; }
   const f = t.dataset && t.dataset.f; if (!f || !S.openId) return;
   const patch = t.dataset.job ? { job: { [f]: t.value } } : { [f]: t.value };
-  const rerender = ['name', 'nextDate', 'projectType', 'source'].includes(f);
+  const rerender = ['name', 'nextDate', 'nextTime', 'projectType', 'source'].includes(f);
   save(S.openId, patch, { quiet: !rerender });
 });
 document.addEventListener('input', e => {

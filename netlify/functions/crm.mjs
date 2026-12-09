@@ -27,7 +27,18 @@ export default async (req) => {
   if (!user) return json({ error: 'Please log in.' }, 401);
 
   const store = getStore({ name: 'crm', consistency: 'strong' });
-  const id = new URL(req.url).searchParams.get('id');
+  const params = new URL(req.url).searchParams;
+  const id = params.get('id');
+
+  // The private calendar link: a long random key the calendar app sends instead of a login.
+  if (params.get('action') === 'calendar-key') {
+    let key = await store.get('settings/calendar-key');
+    if (!key || (req.method === 'POST' && params.get('reset') === '1')) {
+      key = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
+      await store.set('settings/calendar-key', key);
+    }
+    return json({ key });
+  }
   const key = id && /^[a-z0-9]{6,40}$/.test(id) ? `lead/${id}` : null;
 
   if (req.method === 'GET') {
