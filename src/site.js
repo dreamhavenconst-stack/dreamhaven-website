@@ -25,8 +25,15 @@
   // Mobile menu
   const btn = document.getElementById('menu-btn'), nav = document.getElementById('mobile-nav');
   if (btn && nav) {
-    btn.addEventListener('click', () => { const open = nav.hidden; nav.hidden = !open; btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; });
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.hidden = true; btn.setAttribute('aria-expanded', false); btn.textContent = 'Menu'; }));
+    const setMenu = open => {
+      nav.hidden = !open;
+      btn.setAttribute('aria-expanded', open);
+      btn.textContent = open ? 'Close' : 'Menu';
+      document.body.classList.toggle('menu-open', open);
+    };
+    btn.addEventListener('click', () => setMenu(nav.hidden));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !nav.hidden) { setMenu(false); btn.focus(); } });
   }
 
   // Lead tracking: calls, emails and WhatsApp taps (sent to Google Analytics / Ads when set up in /admin).

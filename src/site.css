@@ -44,8 +44,8 @@ p{margin:0}
 .text-link{font-weight:500;text-underline-offset:4px;text-decoration-color:var(--brass)}
 
 /* header */
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;gap:1.4rem;height:72px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top > .wrap{display:flex;align-items:center;gap:1.4rem;height:72px}
 .brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;flex-shrink:0}
 .mark{display:block;width:62px;height:25px;background:var(--ink);-webkit-mask:var(--logo-mark) center/contain no-repeat;mask:var(--logo-mark) center/contain no-repeat}
 .brand-txt{display:grid;line-height:1.15}
@@ -56,15 +56,15 @@ nav.main a{text-decoration:none;font-size:.93rem;color:var(--ink-2);padding-bloc
 nav.main a:hover{color:var(--ink)}
 nav.main a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--brass)}
 .top-phone{font-family:var(--f-mono);font-size:.86rem;text-decoration:none;white-space:nowrap}
-.top .btn{padding:.75rem 1.1rem;font-size:.86rem}
+.top > .wrap > .btn{padding:.75rem 1.1rem;font-size:.86rem}
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--rule);color:var(--ink);font:500 .82rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding:.55rem .8rem;border-radius:2px;cursor:pointer}
-.mobile-nav{border-top:1px solid var(--rule);background:var(--white)}
-.mobile-nav .wrap{display:grid;padding-block:.8rem 1.2rem}
-.mobile-nav a{padding:.75rem 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:1.05rem}
+.mobile-nav{border-top:1px solid var(--rule);background:var(--white);max-height:calc(100vh - 72px - env(safe-area-inset-top,0px));max-height:calc(100dvh - 72px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;box-shadow:0 14px 28px rgba(11,14,51,.12)}
+.mobile-nav .wrap{display:grid;height:auto;padding-block:.8rem 1.4rem}
+.mobile-nav a{padding:.85rem 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:1.05rem;color:var(--ink);background:var(--white)}
 .mobile-nav a[aria-current="page"]{color:var(--brass)}
-.mobile-nav .btn{margin-top:1rem}
+.mobile-nav .btn{margin-top:1.1rem;border-bottom:1px solid var(--ink);background:var(--ink);color:var(--white)}
 @media (max-width:1080px){.top-phone{display:none}}
-@media (max-width:920px){nav.main{display:none}.menu-btn{display:block}.top .btn{display:none}}
+@media (max-width:920px){nav.main{display:none}.menu-btn{display:block}.top > .wrap > .btn{display:none}}
 @media (max-width:480px){.brand-txt span:last-child{display:none}}
 @media (min-width:921px){.mobile-nav{display:none!important}}
 
@@ -322,3 +322,15 @@ footer h4{margin:0 0 .8rem;font-family:var(--f-mono);font-weight:500;font-size:.
 .gallery{display:grid;gap:clamp(16px,2.5vw,28px)}
 .gallery > .gal-grid,.gallery > .ba-grid{margin:0}
 .ba-grid.row2 .gal .ph{aspect-ratio:4/3}
+
+/* while the phone menu is open, the bottom call bar steps aside (the menu has its own call link) */
+body.menu-open .mbar{transform:translateY(110%)}
+
+/* very narrow phones (320–380px): smaller logo so the header fits without sideways scroll */
+@media (max-width:380px){
+  .top > .wrap{gap:.7rem}
+  .brand{gap:.5rem}
+  .mark{width:46px;height:19px}
+  .brand-txt span:first-child{font-size:.98rem;letter-spacing:.1em}
+  .menu-btn{padding:.5rem .65rem}
+}
