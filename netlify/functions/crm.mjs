@@ -11,6 +11,17 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
 async function currentUser(req) {
   const auth = req.headers.get('authorization') || '';
   if (!/^Bearer\s+\S+/.test(auth)) return null;
+  // Automation key (Claude's daily email check). Only a SHA-256 fingerprint of the key is kept here;
+  // the key itself lives in the scheduled task. CRM_API_KEY_SHA256 in Netlify can replace it.
+  const want = (process.env.CRM_API_KEY_SHA256 || '2ae32ccbfb235ff75cc8ae98634194f3b28708bc297f08921f04e973f9f66bbb').toLowerCase();
+  const given = auth.replace(/^Bearer\s+/, '');
+  if (given.length >= 32) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(given));
+    const got = Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+    let diff = got.length ^ want.length;
+    for (let i = 0; i < Math.min(got.length, want.length); i++) diff |= got.charCodeAt(i) ^ want.charCodeAt(i);
+    if (diff === 0) return { email: 'automation' };
+  }
   try {
     const r = await fetch(new URL('/.netlify/identity/user', req.url), { headers: { authorization: auth } });
     if (!r.ok) return null;
