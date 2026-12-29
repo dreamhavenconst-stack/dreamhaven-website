@@ -246,7 +246,7 @@ function viewToday() {
   const loose = S.leads.filter(l => noNext(l) && l.stage !== 'new').sort(byNew);
   const openVal = S.leads.filter(isOpen).reduce((s, l) => s + (l.estValue || 0), 0);
   const d = new Date();
-  return `<div class="head"><div><p class="mono">${esc(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}</p><h1>Today's <em>follow-ups</em></h1></div><button class="btn sm line" data-calendar>Sync to calendar</button></div>
+  return `<div class="head"><div><p class="mono">${esc(d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}</p><h1>Today's <em>follow-ups</em></h1></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm line" data-calendar>Sync to calendar</button><button class="btn sm line" data-autokey>Claude key</button></div></div>
   <div class="stats">
     <button class="stat${od.length ? ' alert' : ''}" data-jump="overdue"><b>${od.length}</b><span class="mono">Overdue</span></button>
     <button class="stat" data-jump="due"><b>${td.length + fresh.length}</b><span class="mono">Due today</span></button>
@@ -418,6 +418,30 @@ async function showCalendar(reset) {
     <div class="sec"><span class="mono">Tip</span><p>Add a time to a follow-up (for example a walkthrough at 10:00) and it shows as a 1-hour event with a reminder 30 minutes before. Without a time it shows as an all-day item.</p></div>`;
 }
 
+// ---------- Claude key (lets the daily email check update the CRM) ----------
+async function showAutoKey(make) {
+  document.body.style.overflow = 'hidden';
+  const top = `<div class="sheet-top"><span class="mono">Claude key</span><button class="icon-btn" data-close>Close</button></div>`;
+  const root = $('#sheet-root');
+  const open = body => { root.innerHTML = `<div class="sheet-bg" data-close></div><aside class="sheet" role="dialog" aria-modal="true" aria-label="Claude key">${top}${body}</aside>`; };
+  if (!make) {
+    open(`<h2>Replace the <em>Claude key</em></h2>
+      <p>Claude's daily email check uses this key to update your CRM. Making a new one turns the old one off right away.</p>
+      <p>The daily check stops working until you paste the new key into the scheduled task.</p>
+      <p><button class="btn" data-makekey>Make a new key</button></p>`);
+    return;
+  }
+  open('<p class="mono">Working…</p>');
+  let key;
+  try { key = (await api('POST', null, null, 'action=automation-key')).key; }
+  catch (e) { root.querySelector('.sheet p').textContent = 'Could not make a new key: ' + e.message; return; }
+  open(`<h2>Your new <em>key</em></h2>
+    <p>The old key is off. This one is shown only once.</p>
+    <label class="fld">New key<input id="auto-key" readonly value="${esc(key)}"></label>
+    <p><button class="btn" data-copykey>Copy key</button></p>
+    <div class="sec"><span class="mono">Next</span><p>In Claude, open Scheduled tasks and edit "Daily CRM update from email". Replace the long code after the word Bearer with this key, then save. Don't paste it into a chat.</p></div>`);
+}
+
 // ---------- import (a list of leads as JSON or CSV) ----------
 function showImport() {
   document.body.style.overflow = 'hidden';
@@ -511,6 +535,9 @@ document.addEventListener('click', async e => {
   if ('calendar' in d) { showCalendar(false); return; }
   if ('copycal' in d) { const i = $('#cal-link'); try { await navigator.clipboard.writeText(i.value); toast('Link copied'); } catch (x) { i.select(); } return; }
   if ('resetcal' in d) { if (window.confirm('Make a new link? Calendars using the old link will stop updating.')) showCalendar(true); return; }
+  if ('autokey' in d) { showAutoKey(false); return; }
+  if ('makekey' in d) { if (window.confirm('Make a new key? The old key stops working right away.')) showAutoKey(true); return; }
+  if ('copykey' in d) { const i = $('#auto-key'); try { await navigator.clipboard.writeText(i.value); toast('Key copied'); } catch (x) { i.select(); } return; }
   if ('doimport' in d) { doImport(); return; }
   if (d.stage) { S.stage = d.stage; render(); return; }
   if (t.id === 'logout') { netlifyIdentity.logout(); return; }

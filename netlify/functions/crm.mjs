@@ -7,20 +7,23 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
 });
 
+const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+const sha256 = async text => hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))));
+
 // Ask the site's own Identity service who owns this login token.
-async function currentUser(req) {
+async function currentUser(req, store) {
   const auth = req.headers.get('authorization') || '';
   if (!/^Bearer\s+\S+/.test(auth)) return null;
-  // Automation key (Claude's daily email check). Only a SHA-256 fingerprint of the key is kept here;
-  // the key itself lives in the scheduled task. CRM_API_KEY_SHA256 in Netlify can replace it.
-  const want = (process.env.CRM_API_KEY_SHA256 || '2ae32ccbfb235ff75cc8ae98634194f3b28708bc297f08921f04e973f9f66bbb').toLowerCase();
+  // Automation key (Claude's daily email check). Only a SHA-256 fingerprint of the key is kept;
+  // the key itself lives in the scheduled task. Making a new key on the CRM's "Claude key" screen
+  // stores its fingerprint in Blobs, which replaces the original one below for good.
+  const want = String(await store.get('settings/automation-key-sha256') || process.env.CRM_API_KEY_SHA256 || '2ae32ccbfb235ff75cc8ae98634194f3b28708bc297f08921f04e973f9f66bbb').toLowerCase();
   const given = auth.replace(/^Bearer\s+/, '');
   if (given.length >= 32) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(given));
-    const got = Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+    const got = await sha256(given);
     let diff = got.length ^ want.length;
     for (let i = 0; i < Math.min(got.length, want.length); i++) diff |= got.charCodeAt(i) ^ want.charCodeAt(i);
-    if (diff === 0) return { email: 'automation' };
+    if (diff === 0) return { automation: true };
   }
   try {
     const r = await fetch(new URL('/.netlify/identity/user', req.url), { headers: { authorization: auth } });
@@ -34,12 +37,23 @@ async function currentUser(req) {
 }
 
 export default async (req) => {
-  const user = await currentUser(req);
+  const store = getStore({ name: 'crm', consistency: 'strong' });
+  const user = await currentUser(req, store);
   if (!user) return json({ error: 'Please log in.' }, 401);
 
-  const store = getStore({ name: 'crm', consistency: 'strong' });
   const params = new URL(req.url).searchParams;
   const id = params.get('id');
+
+  // Settings are for the logged-in owner only, never for the automation key.
+  if (params.get('action') && user.automation) return json({ error: 'Log in to the CRM to do this.' }, 403);
+
+  // New automation key: shown once, only its fingerprint is stored. The previous key stops working right away.
+  if (params.get('action') === 'automation-key') {
+    if (req.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
+    const key = hex(crypto.getRandomValues(new Uint8Array(32)));
+    await store.set('settings/automation-key-sha256', await sha256(key));
+    return json({ key });
+  }
 
   // The private calendar link: a long random key the calendar app sends instead of a login.
   if (params.get('action') === 'calendar-key') {
